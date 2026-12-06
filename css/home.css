@@ -85,8 +85,7 @@ p{text-wrap:pretty}
 
 /* ---------- FIVE FACETS ---------- */
 .mirror{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:28px}
-.mirror div{border-top:4px solid var(--ink);padding-top:14px}
-.mirror div:last-child{border-top-color:var(--blue)}
+.mirror div{border-top:4px solid var(--blue);padding-top:14px}
 .mirror b{display:block;font-weight:700;font-size:20px;margin-bottom:6px}
 .mirror p{font-size:16px;color:var(--ink2);line-height:1.5}
 
