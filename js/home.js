@@ -10,7 +10,7 @@ const d=new Date(),hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinute
 const key=mins<300?'23:30':mins<540?'08:00':mins<720?'09:30':mins<870?'12:30':mins<990?'15:00':mins<1140?'16:30':mins<1350?'19:30':'23:30';
 const i=slots.findIndex(x=>x.dataset.t===key),cur=slots[i]||slots[0];
 cur.id='nu';const tag=document.createElement('span');tag.className='nowtag';tag.textContent=T.now;cur.querySelector('.mono').append(tag);
-set(cur,Math.max(i,0));
+set(slots[0],0);
 const btn=document.getElementById('nowbtn');if(btn){btn.textContent=T.btn(now);btn.href='#nu'}
 const e=document.getElementById('echo');if(e){e.innerHTML=T.read(now)+T.m[key];e.hidden=false}
 })();

@@ -57,7 +57,7 @@ p{text-wrap:pretty}
 .clock.late .t span{animation:beat .469s steps(1) infinite}
 @keyframes beat{50%{opacity:.1}}
 .slots{list-style:none;padding:0}
-.slot{min-height:62vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:40px 0;opacity:.4;transition:opacity .5s}
+.slot{min-height:46vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:40px 0;opacity:.6;transition:opacity .5s}
 .slot.on{opacity:1}
 .slot>.mono{color:var(--ink);align-self:flex-start;border-bottom:4px solid var(--blue);padding-bottom:2px}
 .slot h3{font-size:clamp(30px,3.4vw,46px);margin-top:14px}
@@ -151,7 +151,7 @@ details p{color:var(--ink2);padding-bottom:22px;max-width:60ch}
 footer{padding-block:32px;color:var(--ink2);font-size:15px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
 footer .links{display:flex;flex-wrap:wrap;gap:4px 18px}
-footer a{display:inline-block;padding:4px 0;color:var(--ink)}
+footer a{display:inline-block;padding:12px 0;color:var(--ink)}
 
 /* ---------- production bits ---------- */
 .skip{position:absolute;left:-9999px;top:8px;z-index:60;background:var(--ink);color:var(--paper);padding:10px 14px}
@@ -190,7 +190,7 @@ footer a{display:inline-block;padding:4px 0;color:var(--ink)}
   .clock .t{font-size:clamp(56px,16vw,90px)}
   .clock .lbl{margin-top:8px}
   .clock .bar{margin-top:12px}
-  .slot{min-height:48vh}
+  .slot{min-height:38vh}
   .mirror{grid-template-columns:1fr 1fr}
   .clips{grid-template-columns:1fr 1fr}.c1{grid-column:1/-1}.c2,.c3,.c4,.c5{grid-column:auto;grid-row:auto;margin-top:0}
   .facts{grid-template-columns:1fr}
@@ -215,3 +215,5 @@ footer a{display:inline-block;padding:4px 0;color:var(--ink)}
 .book figcaption a{margin-top:6px;font-weight:600}
 @media (max-width:600px){.shelf{display:grid;grid-template-columns:1fr 1fr;gap:18px}.book{width:auto}.book figcaption b{font-size:17px}.book figcaption .mono{font-size:12px}}
 .tshirt{font-size:15px;letter-spacing:.02em;margin-bottom:22px;max-width:40ch}
+.daycta{margin-top:40px;font-weight:700;font-size:clamp(18px,1.6vw,21px)}
+.daycta a{color:var(--ink);text-decoration-color:var(--blue);text-decoration-thickness:3px}
