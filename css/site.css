@@ -218,6 +218,8 @@
   .steps li{border-top:1px solid var(--line);padding-top:14px;color:var(--bone)}
   .steps li .mono{display:block;color:var(--sodium);margin-bottom:6px}
   @media (max-width:700px){.steps{grid-template-columns:1fr}}
+  .ormail{margin-top:18px;color:var(--bone2)}
+  .ormail a{color:var(--bone)}
   @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
   @media (max-width:900px){
