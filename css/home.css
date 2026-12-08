@@ -200,7 +200,7 @@ footer a{display:inline-block;padding:12px 0;color:var(--ink)}
   .clock .t{font-size:clamp(56px,16vw,90px)}
   .clock .lbl{margin-top:8px}
   .clock .bar{margin-top:12px}
-  .slot{min-height:38vh}
+  .slot{min-height:38vh;scroll-margin-top:190px}
   .mirror{grid-template-columns:1fr 1fr}
   .clips{grid-template-columns:1fr 1fr}.c1{grid-column:1/-1}.c2,.c3,.c4,.c5{grid-column:auto;grid-row:auto;margin-top:0}
   .facts{grid-template-columns:1fr}
