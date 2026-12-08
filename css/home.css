@@ -234,3 +234,5 @@ footer a{display:inline-block;padding:12px 0;color:var(--ink)}
 .band:has(+ .books){padding-bottom:clamp(40px,5vw,72px)}
 .books{padding-top:clamp(48px,6vw,96px)}
 .mirror .rv,.mirror div{animation:none;opacity:1;translate:none}
+.c6{grid-column:3/span 7;grid-row:3;--r:.7deg;margin-top:8px}
+@media (max-width:900px){.c6{grid-column:1/-1;grid-row:auto}}
