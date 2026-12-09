@@ -19,3 +19,225 @@ const e=document.getElementById('echo');if(e){e.innerHTML=T.read(now)+T.m[key];e
 document.querySelectorAll('.langsw a[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}}));
 /* Showreel: YouTube loads only after a click, via youtube-nocookie. */
 document.querySelectorAll('.facade[data-yt]').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'Showreel';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)}));
+/* De generale repetitie: the organiser builds the day, then plays it back through the guests' eyes.
+   Built on Sebastiaan's intake questions. Heuristic and indicative. Runs in the browser only;
+   a shared link carries the plan in the #hash. */
+(()=>{const box=document.getElementById('quiz');if(!box)return;
+const EN=(document.documentElement.lang||'nl').startsWith('en'),SITE='https://www.apkvoorondernemers.nl'+(EN?'/en/':'/');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=EN?{
+ aud:['Founders and entrepreneurs','Directors and boards','Employees','Partners and clients','Students','Government and policy'],
+ per:['Founder, 44','Director, 52','Employee, 31','Partner, 47','Student, 22','Policy officer, 39'],per2:['Founder, 29','Board member, 61','Team lead, 38','Client, 55','Student, 25','Civil servant, 46'],per3:['Starter, 34','Non-exec, 58','Colleague, 27','Supplier, 50','Master student, 24','Alderman, 51'],fee:'Booked directly from € 2,500, no agency fee, excluding travel and accommodation.',demoName:'Sample day',
+ fam:['They barely know us','They know our name','They already work with us','They know us inside out'],
+ why:['To meet each other','To learn something','Because they have to','To be inspired','To be seen'],
+ str:['Growth that moves too fast','Pressure and balance','A choice to make','People and team','Money and resources'],
+ B:{c:'Host opens the day',w:'Welcome by the director',o:'Presentation about our organisation',j:'Tour: getting to know us',k:'Keynote',p:'Panel',i:'Pitches',x:'Workshops',r:'Break-out sessions',n:'Networking',t:'Table conversations',l:'Lunch',q:'Coffee break',u:'Award ceremony',m:'Performance',a:'Closing words',b:'Drinks',d:'Dinner',s:'Sebastiaan: story and questions'},
+ q1:'Who is in the room?',q2:'How well do they know you?',q3:'Why do they really come?',q4:'What are they up against?',q5:'Build your programme.',
+ multi:'Choose everything that fits.',next:'Next →',back:'← Back',toRes:'Back to the rehearsal →',step:i=>'Step '+i+' of 5',
+ start:'Start with your own day →',demo:'Play an example first',demoNote:'This was an example day.',yours:'Now your own day →',
+ q5s:'Tap blocks to add them. In the day: move with ↑ ↓, tap the minutes to change the length.',std:'Start from a typical day',clear:'Clear',startAt:'Starts at',
+ play:'Play the day ▶',min3:'Add at least three blocks.',name:'Event name (optional)',up:'Move up',down:'Move down',del:'Remove',len:'Change length',
+ watch:'Through the eyes of your guests',plan:'Your plan',withS:'With Sebastiaan',att:'Attention in the room',
+ lvl:['the room drifts off','the room is on and off','the room stays with you','the room stays wide awake'],
+ sum:(a,b,d)=>a===b?'Your plan: <b>'+a+'</b>. With Sebastiaan: <b>another '+d+' points</b> on top.':'Your plan: <b>'+a+'</b>. With Sebastiaan: <b>'+b+'</b> (+'+d+' points).',
+ ind:'Indicative: rules of thumb from experience with events, not a measurement.',
+ ins:'What the rehearsal shows',fit:'Where Sebastiaan fits',tryit:'Try this',undo:'Undo',applied:'Applied. The day has been replayed.',
+ I:{FAM:t=>['Your guests already know you.','At '+t+' you tell them what they already know. Give that time to them: let them tell each other something.'],
+  TOUR:t=>['A tour to get to know you, for guests who already know you.','At '+t+' the room walks along politely. Let them show each other what they do.'],
+  CHAIN:(t,m)=>['At '+t+' the room has been listening for '+m+' minutes.','After that, little sticks. Break it up with a conversation at the table.'],
+  LUNCH:t=>['The first block after lunch is the heaviest of the day.','At '+t+' put something that moves first: a conversation at the table.'],
+  MEET:m=>['They come to meet each other, and the programme gives them '+m+' minutes for it.','Make the meeting part of the programme.'],
+  MUST:()=>['Whoever comes because they must decides in ten minutes whether it is worth it.','Open with something they do not expect.'],
+  END:t=>['The day ends with listening.','What people hear last is what they take home. End with something that stays.'],
+  BAL:()=>['Their struggle is pressure and balance, and the day has no breathing space.','Put a pause in the middle of the programme.'],
+  OK:()=>['Your day is well balanced.','The curve stays high. His story makes the peak.']},
+ say:{FAM:'"I know all this already."',TOUR:'"I have been here ten times."',CHAIN:'"When is the break?"',LUNCH:'"Just checking my mail."',MUST:'"Why am I here?"',END:'"Is it over yet?"'},
+ fitTxt:(t,b)=>'At '+t+', in place of "'+b+'": twenty minutes of story, then the questions.',
+ fitDay:'And the rest of the day: lunch with your key guests, and at the table at dinner.',
+ send:'Email a colleague',ask:'Email Sebastiaan',img:'Save as image',cLink:'Copy link',cText:'Copy text',copied:'Copied',again:'Start again',shared:'A colleague sent you this rehearsal.',edit:'Change:',ed:['Audience','How well they know you','Why they come','Struggles','Programme'],
+ ev:'our event',
+ mailSubj:n=>'Rehearsal of '+n,
+ mailBody:(n,r,u)=>'Hi,\n\nI ran a rehearsal of '+n+' through the eyes of our guests. This came out:\n\n'+r+'\nSee it yourself (and adjust it): '+u+'\n\nSebastiaan Hooft can be booked directly from € 2,500, with no agency fee. I think we should invite him.\n\nSebastiaan Hooft is in cc, for bookings.\n',
+ askSubj:n=>'Invitation: '+n,askBody:(n,r)=>'Hello Sebastiaan,\n\nWe ran the rehearsal for '+n+'.\n\n'+r+'\nDate and place: \n\nKind regards,\n',
+ progLbl:'Programme',note:'Your answers stay in your browser until you share them.'
+}:{
+ aud:['Ondernemers en founders','Directie en bestuur','Medewerkers','Partners en klanten','Studenten','Overheid en beleid'],
+ per:['Ondernemer, 44','Directeur, 52','Medewerker, 31','Partner, 47','Student, 22','Beleidsmaker, 39'],per2:['Founder, 29','Bestuurder, 61','Teamleider, 38','Klant, 55','Student, 25','Ambtenaar, 46'],per3:['Starter, 34','Commissaris, 58','Collega, 27','Leverancier, 50','Masterstudent, 24','Wethouder, 51'],fee:'Rechtstreeks te boeken vanaf € 2.500, zonder bureaufee, exclusief reis en verblijf.',demoName:'Voorbeelddag',
+ fam:['Kennen ons nauwelijks','Kennen onze naam','Werken al met ons','Kennen ons door en door'],
+ why:['Om elkaar te ontmoeten','Om iets te leren','Omdat het moet','Om geïnspireerd te raken','Om gezien te worden'],
+ str:['Groei die te snel gaat','Druk en balans','Een keuze die gemaakt moet worden','Mensen en team','Geld en middelen'],
+ B:{c:'Dagvoorzitter opent',w:'Welkom door de directeur',o:'Presentatie over onze organisatie',j:'Rondleiding: maak kennis met ons',k:'Keynote',p:'Panel',i:'Pitches',x:'Workshops',r:'Break-outsessies',n:'Netwerken',t:'Tafelgesprekken',l:'Lunch',q:'Koffiepauze',u:'Uitreiking',m:'Optreden',a:'Afsluitend woord',b:'Borrel',d:'Diner',s:'Sebastiaan: verhaal en vragen'},
+ q1:'Wie zitten er in de zaal?',q2:'Hoe goed kennen ze jullie?',q3:'Waarom komen ze echt?',q4:'Waar lopen ze tegenaan?',q5:'Bouw je programma.',
+ multi:'Kies alles wat klopt.',next:'Verder →',back:'← Terug',toRes:'Terug naar de repetitie →',step:i=>'Stap '+i+' van 5',
+ start:'Begin met je eigen dag →',demo:'Speel eerst een voorbeeld',demoNote:'Dit was een voorbeelddag.',yours:'Nu je eigen dag →',
+ q5s:'Tik blokken aan om ze toe te voegen. In de dag: verschuif met ↑ ↓, tik op de minuten om de duur te veranderen.',std:'Begin met een standaarddag',clear:'Leegmaken',startAt:'Begint om',
+ play:'Speel de dag af ▶',min3:'Zet minstens drie blokken neer.',name:'Naam van het evenement (mag leeg)',up:'Omhoog',down:'Omlaag',del:'Weghalen',len:'Duur veranderen',
+ watch:'Door de ogen van je gasten',plan:'Jullie plan',withS:'Met Sebastiaan',att:'Aandacht in de zaal',
+ lvl:['de zaal haakt af','de zaal is wisselend bij de les','de zaal blijft goed bij de les','de zaal blijft klaarwakker'],
+ sum:(a,b,d)=>a===b?'Jullie plan: <b>'+a+'</b>. Met Sebastiaan: <b>nog eens '+d+' punten</b> erbij.':'Jullie plan: <b>'+a+'</b>. Met Sebastiaan: <b>'+b+'</b> (+'+d+' punten).',
+ ind:'Indicatief: vuistregels uit ervaring met evenementen, geen meting.',
+ ins:'Wat de generale repetitie laat zien',fit:'Waar Sebastiaan past',tryit:'Probeer dit',undo:'Ongedaan maken',applied:'Toegepast. De dag is opnieuw afgespeeld.',
+ I:{FAM:t=>['Je gasten kennen jullie al.','Om '+t+' vertel je ze wat ze al weten. Geef die tijd aan hen: laat ze elkaar iets vertellen.'],
+  TOUR:t=>['Een kennismakingsreis, voor gasten die jullie al kennen.','Om '+t+' lopen ze beleefd mee. Laat ze liever elkaar laten zien wat ze doen.'],
+  CHAIN:(t,m)=>['Om '+t+' heeft de zaal al '+m+' minuten geluisterd.','Daarna blijft er weinig hangen. Breek het op met een gesprek aan tafel.'],
+  LUNCH:t=>['Het eerste blok na de lunch is het zwaarste van de dag.','Zet om '+t+' eerst iets wat beweegt: een gesprek aan tafel.'],
+  MEET:m=>['Ze komen om elkaar te ontmoeten, en het programma geeft ze daar '+m+' minuten voor.','Maak de ontmoeting een deel van het programma.'],
+  MUST:()=>['Wie komt omdat het moet, beslist in tien minuten of het de moeite waard is.','Open met iets wat ze niet verwachten.'],
+  END:t=>['De dag eindigt met luisteren.','Wat men het laatst hoort, neemt men mee naar huis. Eindig met iets wat blijft.'],
+  BAL:()=>['Ze worstelen met druk en balans, en de dag heeft geen ademruimte.','Zet een pauze midden in het programma.'],
+  OK:()=>['Jullie dag is goed in balans.','De curve blijft hoog. Zijn verhaal maakt de piek.']},
+ say:{FAM:'"Dit weet ik allemaal al."',TOUR:'"Hier ben ik al tien keer geweest."',CHAIN:'"Hoe laat is de pauze?"',LUNCH:'"Even mijn mail checken."',MUST:'"Waarom zit ik hier?"',END:'"Is het al klaar?"'},
+ fitTxt:(t,b)=>'Om '+t+', op de plek van "'+b+'": twintig minuten verhaal, dan de vragen.',
+ fitDay:'En de rest van de dag: de lunch met je belangrijkste gasten, en aan tafel bij het diner.',
+ send:'Mail een collega',ask:'Mail Sebastiaan',img:'Bewaar als afbeelding',cLink:'Kopieer link',cText:'Kopieer tekst',copied:'Gekopieerd',again:'Opnieuw',shared:'Een collega stuurde je deze generale repetitie.',edit:'Aanpassen:',ed:['Publiek','Bekendheid','Waarom ze komen','Uitdagingen','Programma'],
+ ev:'ons evenement',
+ mailSubj:n=>'Generale repetitie van '+n,
+ mailBody:(n,r,u)=>'Hoi,\n\nIk heb '+n+' één keer afgespeeld door de ogen van onze gasten. Dit kwam eruit:\n\n'+r+'\nBekijk het zelf (en schuif ermee): '+u+'\n\nSebastiaan Hooft is rechtstreeks te boeken vanaf € 2.500, zonder bureaufee. Ik denk dat we hem moeten uitnodigen.\n\nSebastiaan Hooft staat in de cc, voor boekingen.\n',
+ askSubj:n=>'Uitnodiging: '+n,askBody:(n,r)=>'Hallo Sebastiaan,\n\nWe hebben de generale repetitie gedaan voor '+n+'.\n\n'+r+'\nDatum en plaats: \n\nMet vriendelijke groet,\n',
+ progLbl:'Programma',note:'Je antwoorden blijven in je browser, tot je ze deelt.'};
+/* blocks: default minutes, attention effect, listening? */
+const DUR={c:15,w:15,o:45,j:90,k:30,p:45,i:45,x:60,r:45,n:30,t:45,l:60,q:15,u:30,m:20,a:15,b:60,d:120,s:45};
+const LEN=[15,20,30,45,60,90,120];
+const LISTEN=new Set(['c','w','o','k','p','i','a']);
+const STD=['w','o','k','p','l','x','a','b'].map(c=>({c,m:DUR[c]}));
+const DEMO={a:[1,3],f:2,r:[0],s:[1],p:STD.map(b=>({...b})),t:570,n:''};
+let S={a:[],f:-1,r:[],s:[],p:[],t:570,n:''},step=-1,shared=false,demo=false,ret=false,prev=null,C=null,cleared=null,fresh=-1;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+/* the model */
+function sim(prog){const R=S.r,A=S.a;let e=R.includes(2)?52:68,t=S.t,chain=0,after=false;const pts=[[t,e]],ev=[],blocks=[];
+ prog.forEach((b,i)=>{const c=b.c,dur=b.m,L=LISTEN.has(c);let d=0;
+  const k=dur/30; // longer blocks weigh more
+  ({c:()=>d=-1,w:()=>d=-3,o:()=>{d=S.f>=2?-22:S.f===0?2:-9;if(S.f>=2)ev.push({k:'FAM',t,i})},j:()=>{d=S.f>=2?-18:6;if(S.f>=2)ev.push({k:'TOUR',t,i})},
+   k:()=>d=8+(R.includes(3)?6:0),p:()=>d=-10+(R.includes(1)?4:0),i:()=>d=-4+(A.includes(0)?6:0),x:()=>d=6+(R.includes(1)?8:0),r:()=>d=6+(R.includes(1)?6:0),
+   n:()=>d=8+(R.includes(0)?8:0),t:()=>d=14+(A.includes(1)?4:0),l:()=>d=12,q:()=>d=9,u:()=>d=4+(R.includes(4)?6:0),m:()=>d=12,a:()=>d=-2,
+   b:()=>d=10+(R.includes(0)?6:0),d:()=>d=10,s:()=>d=18})[c]();
+  if(L&&d<0)d=Math.round(d*Math.max(.7,Math.min(1.6,k)));
+  if(L){chain+=dur;if(chain>90){d-=12;if(!ev.some(x=>x.k==='CHAIN'))ev.push({k:'CHAIN',t:t+dur,i,m:chain})}}else chain=0;
+  if(after){if(L){d-=14;ev.push({k:'LUNCH',t,i})}else if(c!=='s')d-=4;after=false}
+  if(c==='l')after=true;
+  const first=prog.findIndex(x=>!'cw'.includes(x.c));if(i===first&&R.includes(2)&&L)ev.push({k:'MUST',t,i});
+  const e0=e;e=Math.max(6,Math.min(96,e+d));e=Math.round(e+(62-e)*.22);blocks.push({c,lab:T.B[c],t,dur,d,e0,e});t+=dur;pts.push([t,e])});
+ const real=blocks.filter(b=>!'bdl'.includes(b.c)),last=real[real.length-1];
+ if(last&&LISTEN.has(last.c))ev.push({k:'END',t:last.t,i:blocks.indexOf(last)});
+ if(R.includes(0)){const m=Math.round(blocks.reduce((a,b)=>a+('ntb'.includes(b.c)?b.dur:'ld'.includes(b.c)?b.dur/2:0),0));if(m<60)ev.push({k:'MEET',t:S.t,i:-1,m})}
+ if(S.s.includes(1)&&t-S.t>420&&!prog.some(b=>'qt'.includes(b.c)))ev.push({k:'BAL',t:S.t,i:-1});
+ const avg=Math.round(blocks.reduce((a,b)=>a+(b.e0+b.e)/2*b.dur,0)/Math.max(1,t-S.t));
+ return{pts,ev,blocks,end:t,avg}}
+function withSeb(prog,R){let worst=-1,lo=1e9;R.blocks.forEach((b,i)=>{if((LISTEN.has(b.c)||b.c==='j')&&b.d<lo&&!'cw'.includes(b.c)){lo=b.d;worst=i}});
+ if(worst<0){const li=prog.findIndex(b=>b.c==='l');worst=li>=0&&li+1<prog.length?li+1:Math.min(1,prog.length-1)}
+ const p2=prog.map(b=>({...b}));p2[worst]={c:'s',m:45};return{p2,worst}}
+/* fixes the organiser can apply themselves */
+const ins=(p,i,c,m)=>{p.splice(i,0,{c,m:m||DUR[c]});return p};
+const FIX={FAM:(p,e)=>{p[e.i]={c:'t',m:45};return p},TOUR:(p,e)=>{p[e.i]={c:'t',m:60};return p},
+ CHAIN:(p,e)=>ins(p,e.i,'t',30),LUNCH:(p,e)=>ins(p,e.i,'t',30),
+ MEET:p=>{const li=p.findIndex(b=>b.c==='l');return ins(p,li>=0?li+1:p.length,'n',45)},
+ MUST:p=>ins(p,p[0]&&'cw'.includes(p[0].c)?1:0,'m',20),
+ END:(p,e)=>ins(p,e.i+1,'m',20),
+ BAL:p=>ins(p,Math.ceil(p.length/2),'q',15)};
+function evs(){const o=['FAM','TOUR','LUNCH','CHAIN','MEET','MUST','END','BAL'],seen=new Set();
+ return C.R.ev.slice().sort((a,b)=>o.indexOf(a.k)-o.indexOf(b.k)).filter(e=>!seen.has(e.k)&&seen.add(e.k)).slice(0,3)}
+const lvl=a=>T.lvl[a<50?0:a<64?1:a<78?2:3],r5=x=>Math.max(5,Math.round(x/5)*5);
+/* rendering */
+const chips=(arr,sel,multi)=>'<div class="qopts'+(multi?' multi':'')+'">'+arr.map((o,i)=>'<button type="button" class="qopt'+(sel.includes(i)?' sel':'')+'" aria-pressed="'+sel.includes(i)+'" data-i="'+i+'"><kbd class="mono">'+(i+1)+'</kbd>'+esc(o)+'</button>').join('')+'</div>';
+const head=()=>'<div class="qhead mono"><span>'+T.step(step+1)+'</span>'+(ret?'<button type="button" class="qret">'+T.toRes+'</button>':step?'<button type="button" class="qback">'+T.back+'</button>':'')+'</div><div class="qbar"><i style="--p:'+(step/5)+'"></i></div>';
+const nextBtn=ok=>'<div class="qacts"><button type="button" class="btn qnext"'+(ok?'':' disabled')+'>'+(ret?T.toRes:T.next)+'</button></div>';
+function render(){let h='';
+ if(step===-1){const s0=S;S=JSON.parse(JSON.stringify(DEMO));const tz=curve().svg.replace(/<ol class="says">.*$/,'').replace('<svg class="gr"','<svg class="gr done"').replace(/class="mk"/g,'class="mk on"');S=s0;
+  h='<div class="qintro"><button type="button" class="btn qdemo">'+T.demo+' ▶</button><button type="button" class="btn ghost qbegin">'+T.start+'</button></div><button type="button" class="qtease qdemo" aria-label="'+T.demo+'" tabindex="-1">'+tz+'</button>'}
+ else if(step===0)h=head()+'<h3 class="qq">'+T.q1+'</h3><p class="qsub mono">'+T.multi+'</p>'+chips(T.aud,S.a,1)+nextBtn(S.a.length);
+ else if(step===1)h=head()+'<h3 class="qq">'+T.q2+'</h3>'+chips(T.fam,[S.f],0)+(ret?nextBtn(1):'');
+ else if(step===2)h=head()+'<h3 class="qq">'+T.q3+'</h3><p class="qsub mono">'+T.multi+'</p>'+chips(T.why,S.r,1)+nextBtn(S.r.length);
+ else if(step===3)h=head()+'<h3 class="qq">'+T.q4+'</h3><p class="qsub mono">'+T.multi+'</p>'+chips(T.str,S.s,1)+nextBtn(S.s.length);
+ else if(step===4)h=builder();
+ else h=result();
+ box.innerHTML=h;wire();try{if(!demo&&!shared&&step>=0)sessionStorage.setItem('gr',JSON.stringify({S,step:Math.min(step,4)}))}catch(e){}}
+function builder(){let t=S.t,opts='';for(let m=420;m<=1200;m+=30)opts+='<option value="'+m+'"'+(m===S.t?' selected':'')+'>'+hm(m)+'</option>';
+ const day='<div class="dayl"><label class="mono dstart">'+T.startAt+' <select class="qstart">'+opts+'</select></label><ol>'+S.p.map((b,i)=>{const r='<li class="drow k-'+b.c+(i===fresh?' new':'')+'"><b class="mono">'+hm(t)+'</b><span class="dlab">'+esc(T.B[b.c])+'</span><select class="dlen mono" data-i="'+i+'" aria-label="'+T.len+'">'+LEN.map(v=>'<option value="'+v+'"'+(v===b.m?' selected':'')+'>'+v+'′</option>').join('')+'</select><button type="button" class="dmv" data-i="'+i+'" data-d="-1" aria-label="'+T.up+'"'+(i?'':' disabled')+'>↑</button><button type="button" class="dmv" data-i="'+i+'" data-d="1" aria-label="'+T.down+'"'+(i<S.p.length-1?'':' disabled')+'>↓</button><button type="button" class="ddel" data-i="'+i+'" aria-label="'+T.del+'">×</button></li>';t+=b.m;return r}).join('')+'</ol>'+
+  (S.p.length?'<p class="mono dend">'+hm(t)+'</p>':'<button type="button" class="qstd">'+T.std+'</button>')+'</div>';
+ const pal='<div class="pal">'+Object.keys(T.B).filter(c=>c!=='s').map(c=>'<button type="button" class="blk" data-c="'+c+'">+ '+esc(T.B[c])+' <span class="mono">'+DUR[c]+'′</span></button>').join('')+'</div>';
+ return head()+'<h3 class="qq">'+T.q5+'</h3><p class="qsub mono">'+T.q5s+'</p><div class="pb">'+day+pal+'</div>'+
+ '<label class="qnl mono" for="qn">'+T.name+'</label><input id="qn" class="qni" maxlength="60" autocomplete="off" value="'+esc(S.n)+'">'+
+ '<div class="qacts playbar"><button type="button" class="btn qplay"'+(S.p.length<3?' disabled':'')+'>'+T.play+'</button>'+(S.p.length?'<button type="button" class="qclear">'+T.clear+'</button>':cleared?'<button type="button" class="qunclear">'+T.undo+'</button>':'')+'<span class="mono qmin">'+(S.p.length<3?T.min3:'')+'</span></div><p class="qnote mono">'+T.note+'</p>'}
+function curve(){const R=sim(S.p),W2=withSeb(S.p,R),R2=sim(W2.p2),end=Math.max(R.end,R2.end),X=m=>40+(m-S.t)/(end-S.t)*720,Y=e=>262-Math.max(0,e-30)*3.5;
+ const path=pts=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+ const hours=[];for(let h=Math.ceil(S.t/60)*60;h<=end;h+=60)hours.push(h);const every=hours.length>(matchMedia('(max-width:700px)').matches?5:9)?2:1;
+ const ME=R.ev.filter(e=>e.i>=0&&T.say[e.k]).slice(0,3),aud=S.a.length?S.a:[0];
+ const dd=b=>((b.t+b.dur/2-S.t)/(end-S.t)).toFixed(3);
+ const marks=ME.map((e,j)=>{const b=R.blocks[e.i],x=X(b.t+b.dur/2),y=Y((b.e0+b.e)/2);return '<g class="mk" style="--d:'+dd(b)+'"><circle cx="'+x+'" cy="'+y+'" r="13"/><text x="'+x+'" y="'+(y+5)+'">'+(j+1)+'</text></g>'}).join('');
+ const says='<ol class="says">'+ME.map((e,j)=>{const b=R.blocks[e.i];return '<li class="mk" style="--d:'+dd(b)+'"><b class="mono">'+(j+1)+'</b><span><span class="mono">'+hm(b.t+Math.round(b.dur/10)*5)+'</span> '+esc([T.per,T.per2,T.per3][Math.floor(j/aud.length)%3][aud[j%aud.length]])+': <i>'+esc(T.say[e.k])+'</i></span></li>'}).join('')+'</ol>';
+ return{R,R2,W2,svg:'<svg class="gr" viewBox="0 0 800 300" role="img" aria-label="'+T.att+'"><g class="grid">'+hours.map((h,i)=>'<line x1="'+X(h)+'" x2="'+X(h)+'" y1="20" y2="272"/>'+(i%every?'':'<text x="'+X(h)+'" y="292">'+hm(h)+'</text>')).join('')+'</g>'+
+  '<text class="yl" x="40" y="14">'+T.att+'</text><path class="c1" pathLength="1" d="'+path(R.pts)+'"/><path class="c2" pathLength="1" d="'+path(R2.pts)+'"/>'+marks+'</svg>'+says}}
+function fitLine(){const b=C.R.blocks[C.W2.worst];return T.fitTxt(hm(b.t),b.lab)}
+function insightsTxt(){const E=evs();return E.length?E.map(e=>T.I[e.k](hm(e.t),e.m)):[T.I.OK()]}
+function summary(){const d=r5(C.R2.avg-C.R.avg);return T.progLbl+' ('+hm(S.t)+'): '+S.p.map(b=>T.B[b.c]+' '+b.m+'′').join(' → ')+'\n\n'+insightsTxt().map(x=>'· '+x[0]+' '+x[1]).join('\n')+'\n\n'+T.fit+': '+fitLine()+'\n'+T.sum(lvl(C.R.avg),lvl(C.R2.avg),d).replace(/<\/?b>/g,'')+'\n'}
+function result(){C=curve();const n=demo?T.demoName:S.n||T.ev,u=link(),E=evs(),d=r5(C.R2.avg-C.R.avg);
+ return (shared?'<p class="qshared mono">'+T.shared+'</p>':'')+(demo?'<div class="qdemobar"><span class="mono">'+T.demoNote+'</span><button type="button" class="btn qyours">'+T.yours+'</button></div>':'')+
+ (prev?'<p class="qapplied mono" role="status">'+T.applied+' <button type="button" class="qundo">'+T.undo+'</button></p>':'')+
+ '<div class="rehe"><header class="mono"><span>'+T.watch+'</span><span class="clk" id="rclk">'+hm(S.t)+'</span></header>'+
+ '<h3 class="qq">'+esc(S.n||(EN?'Your event':'Jouw evenement'))+'</h3><div class="leg mono"><span class="l1">'+T.plan+'</span><span class="l2">'+T.withS+'</span></div>'+C.svg+
+ '<p class="avg">'+T.sum(lvl(C.R.avg),lvl(C.R2.avg),d)+'</p><p class="mono ind">'+T.ind+'</p></div>'+
+ '<div class="rout"><div><h4 class="mono">'+T.ins+'</h4><ol class="insl">'+(E.length?E.map((e,j)=>{const x=T.I[e.k](hm(e.t),e.m);return '<li><b>'+esc(x[0])+'</b> '+esc(x[1])+(FIX[e.k]?' <button type="button" class="qfix" data-j="'+j+'">'+T.tryit+' →</button>':'')+'</li>'}).join(''):'<li><b>'+esc(T.I.OK()[0])+'</b> '+esc(T.I.OK()[1])+'</li>')+'</ol></div>'+
+ '<div class="rfit"><h4 class="mono">'+T.fit+'</h4><p>'+esc(fitLine())+'</p><p>'+T.fitDay+'</p></div></div>'+
+ (demo?'':'<p class="qedit mono">'+T.edit+' '+T.ed.map((x,i)=>'<button type="button" class="qed" data-s="'+i+'">'+x+'</button>').join('')+'</p>')+
+ '<div class="qacts"><a class="btn" href="mailto:?cc=info@apkvoorondernemers.nl&subject='+encodeURIComponent(T.mailSubj(n))+'&body='+encodeURIComponent(T.mailBody(n,mailSum(),u))+'">'+T.send+'</a>'+
+ '<a class="btn ghost" href="mailto:info@apkvoorondernemers.nl?subject='+encodeURIComponent(T.askSubj(n))+'&body='+encodeURIComponent(T.askBody(n,mailSum()))+'">'+T.ask+'</a>'+
+ '<button type="button" class="qcl" data-w="l">'+T.cLink+'</button><button type="button" class="qcl" data-w="t">'+T.cText+'</button><button type="button" class="qimg">'+T.img+'</button><button type="button" class="qagain">'+T.again+'</button></div><p class="mono qfee">'+T.fee+'</p>'}
+function mailSum(){const r=summary();return encodeURIComponent(r).length<1200?r:T.sum(lvl(C.R.avg),lvl(C.R2.avg),r5(C.R2.avg-C.R.avg)).replace(/<\/?b>/g,'')+'\n'+insightsTxt().map(x=>'· '+x[0]).join('\n')+'\n'}
+function wire(){const q=s=>box.querySelector(s),qa=s=>box.querySelectorAll(s),go=(s,f)=>()=>{if(f)f();step=s;render();focusQ()};
+ q('.qbegin')&&(q('.qbegin').onclick=go(0));
+ qa('.qdemo').forEach(b=>b.onclick=()=>{S=JSON.parse(JSON.stringify(DEMO));demo=true;toResult()});
+ q('.qyours')&&(q('.qyours').onclick=go(0,()=>{S={a:[],f:-1,r:[],s:[],p:[],t:570,n:''};demo=false;prev=null;history.replaceState(null,'',location.pathname)}));
+ q('.qback')&&(q('.qback').onclick=go(step-1));
+ q('.qret')&&(q('.qret').onclick=()=>{if(S.p.length>=3)toResult()});
+ q('.qnext')&&(q('.qnext').onclick=()=>{ret&&S.p.length>=3?toResult():go(step+1)()});
+ qa('.qopt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,key=['a','f','r','s'][step];
+  if(key==='f'){S.f=i;b.classList.add('sel');setTimeout(()=>{ret&&S.p.length>=3?toResult():go(2)()},220);return}
+  const a=S[key],k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);b.classList.toggle('sel');b.setAttribute('aria-pressed',k<0);q('.qnext').disabled=!a.length});
+ const keepName=()=>{const n=q('#qn');if(n)S.n=n.value.slice(0,60)};
+ const re=f=>()=>{keepName();f();render()};
+ qa('.blk').forEach(b=>b.onclick=()=>{keepName();if(S.p.length>=16)return;const c=b.dataset.c,END='abd';let k=S.p.length;if(!END.includes(c))while(k>0&&END.includes(S.p[k-1].c))k--;S.p.splice(k,0,{c,m:DUR[c]});cleared=null;fresh=k;render();fresh=-1;const r=box.querySelector('.drow.new');if(r&&matchMedia('(max-width:900px)').matches)r.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})});
+ qa('.ddel').forEach(b=>b.onclick=re(()=>S.p.splice(+b.dataset.i,1)));
+ qa('.dmv').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.d;keepName();[S.p[i],S.p[j]]=[S.p[j],S.p[i]];render();const f=box.querySelectorAll('.dmv[data-i="'+j+'"]')[b.dataset.d<0?0:1];f&&!f.disabled&&f.focus()});
+ qa('.dlen').forEach(b=>b.onchange=()=>{const i=+b.dataset.i;keepName();S.p[i].m=+b.value;render();box.querySelector('.dlen[data-i="'+i+'"]').focus()});
+ q('.qstart')&&(q('.qstart').onchange=e=>{keepName();S.t=+e.target.value;render();box.querySelector('.qstart').focus()});
+ q('.qstd')&&(q('.qstd').onclick=re(()=>S.p=STD.map(b=>({...b}))));
+ q('.qclear')&&(q('.qclear').onclick=re(()=>{cleared=S.p;S.p=[]}));q('.qunclear')&&(q('.qunclear').onclick=re(()=>{S.p=cleared;cleared=null}));
+ q('#qn')&&(q('#qn').oninput=e=>S.n=e.target.value.slice(0,60));
+ q('.qplay')&&(q('.qplay').onclick=()=>{keepName();S.n=S.n.trim();prev=null;toResult()});
+ qa('.qfix').forEach(b=>b.onclick=()=>{const e=evs()[+b.dataset.j];prev=JSON.parse(JSON.stringify(S.p));S.p=FIX[e.k](S.p.map(x=>({...x})),e);toResult()});
+ q('.qundo')&&(q('.qundo').onclick=()=>{S.p=prev;prev=null;toResult()});
+ qa('.qed').forEach(b=>b.onclick=()=>{ret=true;prev=null;step=+b.dataset.s;render();focusQ()});
+ qa('.qcl').forEach(b=>b.onclick=()=>{const v=b.dataset.w==='l'?link():summary()+'\n'+link();(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{b.textContent=T.copied}).catch(()=>{prompt('',v)})});
+ q('.qagain')&&(q('.qagain').onclick=go(4,()=>{shared=false;demo=false;prev=null;history.replaceState(null,'',location.pathname)}));
+ q('.qimg')&&(q('.qimg').onclick=png)}
+function toResult(){ret=false;step=5;if(!demo)history.replaceState(null,'',location.pathname+'#gr='+enc()+(S.n?'&n='+encodeURIComponent(S.n):''));render();play();focusQ()}
+function play(){const g=box.querySelector('.gr'),clk=box.querySelector('#rclk'),rh=box.querySelector('.rehe');if(!g)return;
+ if(RM){g.classList.add('done');rh.classList.add('done');return}
+ const end=Math.max(C.R.end,C.R2.end),t0=performance.now(),D1=3400,c1=g.querySelector('.c1'),mk=[...box.querySelectorAll('.mk')];c1.style.strokeDasharray='1 1';
+ const tick=now=>{const p=Math.min(1,(now-t0)/D1);clk.textContent=hm(Math.round((S.t+(end-S.t)*p)/5)*5);c1.style.strokeDashoffset=1-p;mk.forEach(m=>m.classList.toggle('on',p>=+m.style.getPropertyValue('--d')));
+  if(p<1)requestAnimationFrame(tick);else{c1.style.strokeDasharray='';c1.style.strokeDashoffset='';g.classList.add('done');rh.classList.add('done')}};requestAnimationFrame(tick)}
+const enc=()=>[S.a.join(''),S.f,S.r.join(''),S.s.join(''),S.t,S.p.map(b=>b.c+(b.m!==DUR[b.c]?b.m:'')).join('-')].join('.');
+const link=()=>SITE+'#gr='+enc()+(S.n?'&n='+encodeURIComponent(S.n):'');
+function focusQ(){const h=box.querySelector('.qq');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}const r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)box.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+document.addEventListener('keydown',e=>{if(step<0||step>3||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||''))return;const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const b=box.querySelectorAll('.qopt')[+e.key-1];if(b){e.preventDefault();b.click()}else if(e.key==='Enter'){const n=box.querySelector('.qnext');if(n&&!n.disabled){e.preventDefault();n.click()}}});
+function png(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),P=80,cs=getComputedStyle(document.documentElement),BL=cs.getPropertyValue('--blue').trim()||'#71C7F1';
+ const wrap=(t,f,lh,y)=>{x.font=f;let l='';for(const w of t.split(' ')){const tt=l?l+' '+w:w;if(x.measureText(tt).width>W-2*P&&l){x.fillText(l,P,y);y+=lh;l=w}else l=tt}x.fillText(l,P,y);return y+lh};
+ x.fillStyle=BL;x.fillRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(40,40,W-80,H-80);x.fillStyle='#0B0B0C';x.fillRect(40,40,W-80,70);
+ x.fillStyle='#fff';x.font='500 24px "JetBrains Mono",monospace';x.fillText(T.watch.toUpperCase(),P,84);
+ x.fillStyle='#0B0B0C';let y=wrap(demo?T.demoName:S.n||(EN?'Your event':'Jouw evenement'),'800 64px Inter,sans-serif',70,200);
+ const gx=P,gy=y+10,gw=W-2*P,gh=380,end=Math.max(C.R.end,C.R2.end),X=m=>gx+(m-S.t)/(end-S.t)*gw,Y=e=>gy+gh-Math.max(0,e-20)/80*gh;
+ x.strokeStyle='#E2E2E4';x.lineWidth=2;x.strokeRect(gx,gy,gw,gh);
+ const line=(pts,col,w,dash)=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash||[]);x.stroke();x.setLineDash([])};
+ line(C.R.pts,'#9A9AA0',5,[14,10]);line(C.R2.pts,BL,8);
+ x.font='500 20px "JetBrains Mono",monospace';x.fillStyle='#5C5C60';x.fillText(hm(S.t),gx,gy+gh+30);x.textAlign='right';x.fillText(hm(end),gx+gw,gy+gh+30);x.textAlign='left';
+ y=gy+gh+80;x.fillStyle='#0B0B0C';y=wrap(T.sum(lvl(C.R.avg),lvl(C.R2.avg),r5(C.R2.avg-C.R.avg)).replace(/<\/?b>/g,''),'700 30px Inter,sans-serif',40,y)+12;
+ for(const i of insightsTxt().slice(0,3)){if(y>H-200)break;x.fillStyle='#0B0B0C';y=wrap(i[0],'700 28px Inter,sans-serif',38,y);x.fillStyle='#3D3D40';y=wrap(i[1],'400 24px Inter,sans-serif',34,y)+12}
+ x.fillStyle='#0B0B0C';x.font='600 26px "JetBrains Mono",monospace';x.fillText('Sebastiaan Hooft · apkvoorondernemers.nl',P,H-90);
+ c.toBlob(b=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=(EN?'rehearsal':'generale-repetitie')+'-sebastiaan-hooft.png';document.body.append(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},500)},'image/png')}
+const m=location.hash.match(/gr=([0-5]*)\.([0-3])\.([0-4]*)\.([0-4]*)\.(\d{3,4})\.([a-z0-9-]{1,120})(?:&n=([^&]*))?/);
+if(m){const p=m[6].split('-').map(x=>({c:x[0],m:+x.slice(1)||DUR[x[0]]})).filter(b=>b.c in DUR&&b.c!=='s'&&LEN.includes(b.m)).slice(0,16);
+ if(p.length>=3){S={a:[...m[1]].map(Number),f:+m[2],r:[...m[3]].map(Number),s:[...m[4]].map(Number),t:Math.min(1200,Math.max(420,+m[5])),p,n:''};try{S.n=decodeURIComponent(m[7]||'').slice(0,60)}catch(e){}
+  shared=true;step=5;render();setTimeout(()=>{box.closest('section').scrollIntoView();play()},60);return}}
+try{const g=JSON.parse(sessionStorage.getItem('gr')||'null');if(g&&g.S&&Array.isArray(g.S.p)&&g.step>=0&&g.step<=4){S=g.S;step=g.step}}catch(e){}
+render()})();
