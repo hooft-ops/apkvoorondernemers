@@ -1,4 +1,5 @@
 (()=>{const slots=[...document.querySelectorAll('.slot')],t=document.getElementById('clk'),l=document.getElementById('clkl'),b=document.getElementById('clkb');
+if(!slots.length||!t)return;
 function set(s,i){slots.forEach(x=>x.classList.toggle('on',x===s));const [h,m]=s.dataset.t.split(':');t.innerHTML=h+'<span>:</span>'+m;l.textContent=s.dataset.l;b.style.setProperty('--p',(i+1)/slots.length);t.parentNode.classList.toggle('late',s.classList.contains('late'))}
 /* The clock follows the slot being read: the last slot whose top has passed a line just below the sticky clock. */
 let cur=-1;function pick(){const c=t.parentNode.getBoundingClientRect(),line=(getComputedStyle(t.parentNode).position==='sticky'&&c.width>innerWidth*.6?c.bottom:0)+innerHeight*.25;let k=0;slots.forEach((x,j)=>{if(x.getBoundingClientRect().top<=line)k=j});if(k!==cur){cur=k;set(slots[k],k)}}
@@ -23,7 +24,7 @@ document.querySelectorAll('.facade[data-yt]').forEach(b=>b.addEventListener('cli
    Built on Sebastiaan's intake questions. Heuristic and indicative. Runs in the browser only;
    a shared link carries the plan in the #hash. */
 (()=>{const box=document.getElementById('quiz');if(!box)return;
-const EN=(document.documentElement.lang||'nl').startsWith('en'),SITE='https://www.apkvoorondernemers.nl'+(EN?'/en/':'/');
+const EN=(document.documentElement.lang||'nl').startsWith('en'),SITE='https://www.apkvoorondernemers.nl'+(EN?'/en/dress-rehearsal/':'/generale-repetitie/');
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T=EN?{
  aud:['Founders and entrepreneurs','Directors and boards','Employees','Partners and clients','Students','Government and policy'],
@@ -59,7 +60,7 @@ const T=EN?{
  mailSubj:n=>'Rehearsal of '+n,
  mailBody:(n,r,u)=>'Hi,\n\nI ran a rehearsal of '+n+' through the eyes of our guests. This came out:\n\n'+r+'\nSee it yourself (and adjust it): '+u+'\n\nSebastiaan Hooft can be booked directly from € 2,500, with no agency fee. I think we should invite him.\n\nSebastiaan Hooft is in cc, for bookings.\n',
  askSubj:n=>'Invitation: '+n,askBody:(n,r)=>'Hello Sebastiaan,\n\nWe ran the rehearsal for '+n+'.\n\n'+r+'\nDate and place: \n\nKind regards,\n',
- progLbl:'Programme',note:'Your answers stay in your browser until you share them.'
+ progLbl:'Programme',note:'We never see your answers: everything stays in your own browser. Nothing reaches us unless you email it yourself.'
 }:{
  aud:['Ondernemers en founders','Directie en bestuur','Medewerkers','Partners en klanten','Studenten','Overheid en beleid'],
  per:['Ondernemer, 44','Directeur, 52','Medewerker, 31','Partner, 47','Student, 22','Beleidsmaker, 39'],per2:['Founder, 29','Bestuurder, 61','Teamleider, 38','Klant, 55','Student, 25','Ambtenaar, 46'],per3:['Starter, 34','Commissaris, 58','Collega, 27','Leverancier, 50','Masterstudent, 24','Wethouder, 51'],fee:'Rechtstreeks te boeken vanaf € 2.500, zonder bureaufee, exclusief reis en verblijf.',demoName:'Voorbeelddag',
@@ -94,7 +95,7 @@ const T=EN?{
  mailSubj:n=>'Generale repetitie van '+n,
  mailBody:(n,r,u)=>'Hoi,\n\nIk heb '+n+' één keer afgespeeld door de ogen van onze gasten. Dit kwam eruit:\n\n'+r+'\nBekijk het zelf (en schuif ermee): '+u+'\n\nSebastiaan Hooft is rechtstreeks te boeken vanaf € 2.500, zonder bureaufee. Ik denk dat we hem moeten uitnodigen.\n\nSebastiaan Hooft staat in de cc, voor boekingen.\n',
  askSubj:n=>'Uitnodiging: '+n,askBody:(n,r)=>'Hallo Sebastiaan,\n\nWe hebben de generale repetitie gedaan voor '+n+'.\n\n'+r+'\nDatum en plaats: \n\nMet vriendelijke groet,\n',
- progLbl:'Programma',note:'Je antwoorden blijven in je browser, tot je ze deelt.'};
+ progLbl:'Programma',note:'We zien je antwoorden niet: alles blijft in je eigen browser. Er gaat niets naar ons, tenzij je zelf mailt.'};
 /* blocks: default minutes, attention effect, listening? */
 const DUR={c:15,w:15,o:45,j:90,k:30,p:45,i:45,x:60,r:45,n:30,t:45,l:60,q:15,u:30,m:20,a:15,b:60,d:120,s:45};
 const LEN=[15,20,30,45,60,90,120];
@@ -245,7 +246,7 @@ render()})();
    of the book); the result names the chapter to read first. Browser only; a shared link carries
    the answers in the #hash. */
 (()=>{const box=document.getElementById('akgame');if(!box)return;
-const EN=(document.documentElement.lang||'nl').startsWith('en'),SITE='https://www.apkvoorondernemers.nl'+(EN?'/en/':'/'),
+const EN=(document.documentElement.lang||'nl').startsWith('en'),SITE='https://www.apkvoorondernemers.nl'+(EN?'/en/check-up/':'/apk-test/'),
  SEC=EN?'#check-up':'#apk',BOOK=EN?'https://www.amazon.com/dp/1544501366':'https://www.atlascontact.nl/boek/apk-voor-ondernemers/';
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* q: [question, [[option, score 0-3]...], facet]  facets: I idea, T team, P planning, R resources, H health; '' = pyramid */
@@ -280,7 +281,7 @@ const T=EN?{
  invSubj:'Invitation: the book and the story at our event',invBody:r=>'Hello Sebastiaan,\n\nI did the check-up from Redesign. My dashboard:\n\n'+r+'\nWe would like the book and your story at our event.\n\nEvent: \nDate and place: \nNumber of guests: \n\nKind regards,\n',
  mailSubj:'An idea for our event: Redesign',
  mailBody:(r,u)=>'Hi,\n\nI did the check-up from Redesign by Sebastiaan Hooft. My dashboard:\n\n'+r+'\nDo your own, ten questions: '+u+'\n\nAn idea for our event: let our guests do this check-up, invite Sebastiaan to tell the story behind the book, and give every guest a signed copy. He can be booked directly from € 2,500, with no agency fee.\n\nSebastiaan Hooft is in cc, for bookings.\n',
- note:'Your answers stay in your browser until you share them.'
+ note:'We never see your answers: everything stays in your own browser. Nothing reaches us unless you email it yourself.'
 }:{
  F:{I:'Idee',T:'Team',P:'Planning',R:'Middelen',H:'Gezondheid'},
  Q:[['Wat heb je op dit moment?',[['Een idee waar ik veel over nadenk',0],['Een bedrijf dat verkoopt, en ik doe nog veel zelf',1],['Een bedrijf dat draait als ik een week weg ben',2]],''],
@@ -312,7 +313,7 @@ const T=EN?{
  invSubj:'Uitnodiging: het boek en het verhaal op ons evenement',invBody:r=>'Hallo Sebastiaan,\n\nIk deed de APK uit APK voor ondernemers. Mijn dashboard:\n\n'+r+'\nWe willen het boek en jouw verhaal graag op ons evenement.\n\nEvenement: \nDatum en plaats: \nAantal gasten: \n\nMet vriendelijke groet,\n',
  mailSubj:'Idee voor ons evenement: APK voor ondernemers',
  mailBody:(r,u)=>'Hoi,\n\nIk deed de APK uit het boek APK voor ondernemers van Sebastiaan Hooft. Mijn dashboard:\n\n'+r+'\nDoe hem zelf, tien vragen: '+u+'\n\nIdee voor ons evenement: laat onze gasten deze APK doen, nodig Sebastiaan uit om het verhaal achter het boek te vertellen, en geef iedere gast een gesigneerd exemplaar. Hij is rechtstreeks te boeken vanaf € 2.500, zonder bureaufee.\n\nSebastiaan Hooft staat in de cc, voor boekingen.\n',
- note:'Je antwoorden blijven in je browser, tot je ze deelt.'};
+ note:'We zien je antwoorden niet: alles blijft in je eigen browser. Er gaat niets naar ons, tenzij je zelf mailt.'};
 const FK=['I','T','P','R','H'],esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let A=[],step=-1,shared=false;
 const score=()=>{const s={},n={};FK.forEach(k=>{s[k]=0;n[k]=0});A.forEach((a,i)=>{const q=T.Q[i],f=q[2];if(f&&a!=null){s[f]+=q[1][a][1];n[f]++}});
@@ -341,11 +342,11 @@ function result(){const s=score(),O=order(),worst=Math.max(...FK.map(k=>lv(s[k])
  '<div class="akadv">'+(first?'<h4 class="mono">'+T.readFirst+'</h4><div class="akch"><b>'+T.ch[first][0]+'</b><p>'+T.ch[first][1]+'</p></div>'+
  (rest.length?'<h4 class="mono">'+T.also+'</h4>'+rest.slice(0,2).map(k=>'<div class="akch sm"><b>'+T.ch[k][0]+'</b><p>'+T.ch[k][1]+'</p></div>').join(''):''):'<div class="akch"><b>'+T.allok[0]+'</b><p>'+T.allok[1]+'</p></div>')+
  '</div></div>'+paths()}
-function paths(){const cov=(document.querySelector('.books img')||{}).src||'';
+function paths(){const cov=(document.querySelector('.books img')||{}).src||box.dataset.cover||'';
  return '<div class="akpaths"><div class="akpath"><p class="mono">'+T.p1k+'</p>'+(cov?'<img src="'+cov+'" alt="" width="120" loading="lazy">':'')+'<h4>'+T.p1h+'</h4><p>'+T.p1t+'</p><a class="btn" href="'+BOOK+'" target="_blank" rel="noopener">'+T.order+'</a></div>'+
  '<div class="akpath ev"><p class="mono">'+T.p2k+'</p><h4>'+T.p2h+'</h4><p>'+T.p2t+'</p><div class="qacts"><a class="btn" href="mailto:info@apkvoorondernemers.nl?subject='+encodeURIComponent(T.invSubj)+'&body='+encodeURIComponent(T.invBody(summary()))+'">'+T.invite+'</a>'+
  '<a class="btn ghost" href="mailto:?cc=info@apkvoorondernemers.nl&subject='+encodeURIComponent(T.mailSubj)+'&body='+encodeURIComponent(T.mailBody(summary(),link()))+'">'+T.send+'</a></div><p class="mono qfee">'+T.fee+'</p></div></div>'+
- '<div class="qacts akmore"><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(SITE+SEC)+'" target="_blank" rel="noopener" class="akli">'+T.li+' ↗</a><button type="button" class="akcopy">'+T.copy+'</button><button type="button" class="akagain">'+T.again+'</button></div>'}
+ '<div class="qacts akmore"><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(SITE)+'" target="_blank" rel="noopener" class="akli">'+T.li+' ↗</a><button type="button" class="akcopy">'+T.copy+'</button><button type="button" class="akagain">'+T.again+'</button></div>'}
 function focus(){const h=box.querySelector('.qq');if(h)h.focus({preventScroll:true});const r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)box.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
 function finish(){step=10;history.replaceState(null,'',location.pathname+'#apk='+A.join(''));render();focus()}
 function wire(){const q=s=>box.querySelector(s);

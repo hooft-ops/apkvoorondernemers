@@ -14,4 +14,46 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.apkvoorondernemers.nl/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.apkvoorondernemers.nl/"/>
   </url>
+  <url>
+    <loc>https://www.apkvoorondernemers.nl/over/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.apkvoorondernemers.nl/over/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.apkvoorondernemers.nl/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.apkvoorondernemers.nl/over/"/>
+  </url>
+  <url>
+    <loc>https://www.apkvoorondernemers.nl/en/about/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.apkvoorondernemers.nl/over/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.apkvoorondernemers.nl/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.apkvoorondernemers.nl/over/"/>
+  </url>
+  <url>
+    <loc>https://www.apkvoorondernemers.nl/generale-repetitie/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.apkvoorondernemers.nl/generale-repetitie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.apkvoorondernemers.nl/en/dress-rehearsal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.apkvoorondernemers.nl/generale-repetitie/"/>
+  </url>
+  <url>
+    <loc>https://www.apkvoorondernemers.nl/en/dress-rehearsal/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.apkvoorondernemers.nl/generale-repetitie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.apkvoorondernemers.nl/en/dress-rehearsal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.apkvoorondernemers.nl/generale-repetitie/"/>
+  </url>
+  <url>
+    <loc>https://www.apkvoorondernemers.nl/apk-test/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.apkvoorondernemers.nl/apk-test/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.apkvoorondernemers.nl/en/check-up/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.apkvoorondernemers.nl/apk-test/"/>
+  </url>
+  <url>
+    <loc>https://www.apkvoorondernemers.nl/en/check-up/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.apkvoorondernemers.nl/apk-test/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.apkvoorondernemers.nl/en/check-up/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.apkvoorondernemers.nl/apk-test/"/>
+  </url>
 </urlset>
