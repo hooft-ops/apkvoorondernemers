@@ -28,7 +28,7 @@ const EN=(document.documentElement.lang||'nl').startsWith('en'),SITE='https://ww
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T=EN?{
  aud:['Founders and entrepreneurs','Directors and boards','Employees','Partners and clients','Students','Government and policy'],
- per:['Founder, 44','Director, 52','Employee, 31','Partner, 47','Student, 22','Policy officer, 39'],per2:['Founder, 29','Board member, 61','Team lead, 38','Client, 55','Student, 25','Civil servant, 46'],per3:['Starter, 34','Non-exec, 58','Colleague, 27','Supplier, 50','Master student, 24','Alderman, 51'],fee:'Booked directly from € 2,500, no agency fee, excluding travel and accommodation.',demoName:'Sample day',
+ per:['Founder, 44','Director, 52','Employee, 31','Partner, 47','Student, 22','Policy officer, 39'],per2:['Founder, 29','Board member, 61','Team lead, 38','Client, 55','Student, 25','Civil servant, 46'],per3:['Starter, 34','Non-exec, 58','Colleague, 27','Supplier, 50','Master student, 24','Alderman, 51'],fee:'From € 2,500, excluding travel and accommodation. You book him directly, with no agency fee.',demoName:'Sample day',
  fam:['They barely know us','They know our name','They already work with us','They know us inside out'],
  why:['To meet each other','To learn something','Because they have to','To be inspired','To be seen'],
  str:['Growth that moves too fast','Pressure and balance','A choice to make','People and team','Money and resources'],
@@ -63,7 +63,7 @@ const T=EN?{
  progLbl:'Programme',note:'We never see your answers: everything stays in your own browser. Nothing reaches us unless you email it yourself.'
 }:{
  aud:['Ondernemers en founders','Directie en bestuur','Medewerkers','Partners en klanten','Studenten','Overheid en beleid'],
- per:['Ondernemer, 44','Directeur, 52','Medewerker, 31','Partner, 47','Student, 22','Beleidsmaker, 39'],per2:['Founder, 29','Bestuurder, 61','Teamleider, 38','Klant, 55','Student, 25','Ambtenaar, 46'],per3:['Starter, 34','Commissaris, 58','Collega, 27','Leverancier, 50','Masterstudent, 24','Wethouder, 51'],fee:'Rechtstreeks te boeken vanaf € 2.500, zonder bureaufee, exclusief reis en verblijf.',demoName:'Voorbeelddag',
+ per:['Ondernemer, 44','Directeur, 52','Medewerker, 31','Partner, 47','Student, 22','Beleidsmaker, 39'],per2:['Founder, 29','Bestuurder, 61','Teamleider, 38','Klant, 55','Student, 25','Ambtenaar, 46'],per3:['Starter, 34','Commissaris, 58','Collega, 27','Leverancier, 50','Masterstudent, 24','Wethouder, 51'],fee:'Vanaf € 2.500, exclusief reis en verblijf. Je boekt hem rechtstreeks, zonder bureaufee.',demoName:'Voorbeelddag',
  fam:['Kennen ons nauwelijks','Kennen onze naam','Werken al met ons','Kennen ons door en door'],
  why:['Om elkaar te ontmoeten','Om iets te leren','Omdat het moet','Om geïnspireerd te raken','Om gezien te worden'],
  str:['Groei die te snel gaat','Druk en balans','Een keuze die gemaakt moet worden','Mensen en team','Geld en middelen'],
@@ -277,7 +277,7 @@ const T=EN?{
  guests:'For your guests: the organiser orders the book from the publisher, and Sebastiaan signs it on the day.',
  p1k:'For yourself',p1h:'The whole workshop, in one book.',p1t:'Every light on your dashboard has its own chapter in Redesign. Print, e-book and audiobook.',
  p2k:'For your event',p2h:'Let your guests do this check-up.',p2t:'Sebastiaan tells the story behind the book, every guest takes home a signed copy, and the conversation carries on over lunch and dinner.',
- invite:'Invite Sebastiaan',fee:'Booked directly from € 2,500, no agency fee, excluding travel and accommodation. Books for guests through the publisher.',
+ invite:'Invite Sebastiaan',fee:'From € 2,500, excluding travel and accommodation. You book him directly, with no agency fee. Books for guests through the publisher.',
  invSubj:'Invitation: the book and the story at our event',invBody:r=>'Hello Sebastiaan,\n\nI did the check-up from Redesign. My dashboard:\n\n'+r+'\nWe would like the book and your story at our event.\n\nEvent: \nDate and place: \nNumber of guests: \n\nKind regards,\n',
  mailSubj:'An idea for our event: Redesign',
  mailBody:(r,u)=>'Hi,\n\nI did the check-up from Redesign by Sebastiaan Hooft. My dashboard:\n\n'+r+'\nDo your own, ten questions: '+u+'\n\nAn idea for our event: let our guests do this check-up, invite Sebastiaan to tell the story behind the book, and give every guest a signed copy. He can be booked directly from € 2,500, with no agency fee.\n\nSebastiaan Hooft is in cc, for bookings.\n',
@@ -309,7 +309,7 @@ const T=EN?{
  guests:'Voor je gasten: de organisatie bestelt het boek bij de uitgever, en Sebastiaan signeert het op de dag zelf.',
  p1k:'Voor jezelf',p1h:'De hele werkplaats, in één boek.',p1t:'Elk lampje op je dashboard heeft een eigen hoofdstuk in APK voor ondernemers.',
  p2k:'Voor je evenement',p2h:'Laat je gasten deze APK doen.',p2t:'Sebastiaan vertelt het verhaal achter het boek, iedere gast gaat naar huis met een gesigneerd exemplaar, en het gesprek gaat verder aan de lunch en het diner.',
- invite:'Nodig Sebastiaan uit',fee:'Rechtstreeks te boeken vanaf € 2.500, zonder bureaufee, exclusief reis en verblijf. Boeken voor gasten via de uitgever.',
+ invite:'Nodig Sebastiaan uit',fee:'Vanaf € 2.500, exclusief reis en verblijf. Je boekt hem rechtstreeks, zonder bureaufee. Boeken voor gasten via de uitgever.',
  invSubj:'Uitnodiging: het boek en het verhaal op ons evenement',invBody:r=>'Hallo Sebastiaan,\n\nIk deed de APK uit APK voor ondernemers. Mijn dashboard:\n\n'+r+'\nWe willen het boek en jouw verhaal graag op ons evenement.\n\nEvenement: \nDatum en plaats: \nAantal gasten: \n\nMet vriendelijke groet,\n',
  mailSubj:'Idee voor ons evenement: APK voor ondernemers',
  mailBody:(r,u)=>'Hoi,\n\nIk deed de APK uit het boek APK voor ondernemers van Sebastiaan Hooft. Mijn dashboard:\n\n'+r+'\nDoe hem zelf, tien vragen: '+u+'\n\nIdee voor ons evenement: laat onze gasten deze APK doen, nodig Sebastiaan uit om het verhaal achter het boek te vertellen, en geef iedere gast een gesigneerd exemplaar. Hij is rechtstreeks te boeken vanaf € 2.500, zonder bureaufee.\n\nSebastiaan Hooft staat in de cc, voor boekingen.\n',
