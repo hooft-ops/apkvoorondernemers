@@ -241,3 +241,124 @@ if(m){const p=m[6].split('-').map(x=>({c:x[0],m:+x.slice(1)||DUR[x[0]]})).filter
   shared=true;step=5;render();setTimeout(()=>{box.closest('section').scrollIntoView();play()},60);return}}
 try{const g=JSON.parse(sessionStorage.getItem('gr')||'null');if(g&&g.S&&Array.isArray(g.S.p)&&g.step>=0&&g.step<=4){S=g.S;step=g.step}}catch(e){}
 render()})();
+/* De APK: ten questions from the book. Each answer lights a lamp on a dashboard (the five facets
+   of the book); the result names the chapter to read first. Browser only; a shared link carries
+   the answers in the #hash. */
+(()=>{const box=document.getElementById('akgame');if(!box)return;
+const EN=(document.documentElement.lang||'nl').startsWith('en'),SITE='https://www.apkvoorondernemers.nl'+(EN?'/en/':'/'),
+ SEC=EN?'#check-up':'#apk',BOOK=EN?'https://www.amazon.com/dp/1544501366':'https://www.atlascontact.nl/boek/apk-voor-ondernemers/';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* q: [question, [[option, score 0-3]...], facet]  facets: I idea, T team, P planning, R resources, H health; '' = pyramid */
+const T=EN?{
+ F:{I:'Idea',T:'Team',P:'Planning',R:'Resources',H:'Health'},
+ Q:[['What do you have right now?',[['An idea I think about a lot',0],['A business that sells, and I still do much of it myself',1],['A business that runs when I am away for a week',2]],''],
+  ['Who knows what you are working on?',[['Anyone who wants to hear it',3],['My team and a few mentors',2],['A couple of confidants',1],['Nobody, until it is finished',0]],'I'],
+  ['Tomorrow you are away for a month. What happens?',[['It simply carries on',3],['It carries on, with a few phone calls',2],['A lot comes to a halt',1],['A month away? That is not possible',0]],'T'],
+  ['How many people could you call this week with one difficult question?',[['More than five',3],['Two or three',2],['One',1],['I prefer to solve it myself',0]],'T'],
+  ['How did your last good hire come in?',[['We first worked on something together',3],['Through someone in my network',2],['CV, interview, contract',1],['A friend, family, or the cheapest option',0]],'T'],
+  ['Can you tell in one minute where you come from, where you are and where you are going?',[['Yes, and my team tells the same story',3],['Yes, though my team would tell it differently',2],['The first part, yes',1],['I have not got round to that yet',0]],'P'],
+  ['How does your working day start?',[['With the three things that must move forward today',3],['With a quick look at the week',2],['With the inbox',1],['With the first fire to put out',0]],'P'],
+  ['Do you know what you are missing to take the next step?',[['Yes, on paper, with a plan to get it',3],['Yes, the plan is still to come',2],['Mostly money, I think',1],['I have not thought about it yet',0]],'R'],
+  ['How many hours do you work in a normal week?',[['Fewer than 45',3],['45 to 55',2],['55 to 70',1],['I stopped counting',0]],'H'],
+  ['You are the CEO of your own life. What mark do you give yourself this year?',[['8 out of 10 or higher',3],['7 out of 10',2],['6 out of 10',1],['Lower than 6',0]],'H']],
+ st:['In order','Advice','Needs attention'],off:'Not checked yet',
+ layer:['The base: the dreamers. This is where ideas are born. The pitfall: believing the idea is everything.','The middle: a real business, and you still do a lot yourself. Here it is about your team and the right DNA.','The top: a business that runs sustainably. The pitfall here: believing you have to wear yourself out for it.'],
+ lay:['Idea','Business','Sustainable'],pyr:'The Entrepreneur\'s Pyramid',
+ ch:{I:['Chapter: Idea','An idea alone is never enough. The book shows why you should share it, and how to gather the right people around it.'],
+  T:['Chapter: Team','First mentors, then professionals, then employees. How to ask a mentor for fifteen minutes, why revenue per employee matters, and why hiring is like dating.'],
+  P:['Chapter: Planning','A time line instead of a business plan: where you come from, where you are, where you are going. Strategic twice a year, tactical every month, operational every day.'],
+  R:['Chapter: Resources','The difference between dreamers and doers: knowing what you are missing, and a plan to get it.'],
+  H:['Chapter: Health','The book calls health the most important facet. Start with what keeps you healthy and happy, and fit your business goals into that.']},
+ allok:['All lights green.','The five facets shift with every phase of a business. The book helps you keep it this way.'],
+ stamp:['Approved','Approved with advice','To the workshop'],rep:'Inspection report',readFirst:'Read first',also:'Then',
+ q:i=>'Question '+i+' of 10',back:'← Back',start:'Start the check-up →',again:'Again',copy:'Copy link',copied:'Copied',send:'Email a colleague',order:'Order the book ↗',
+ shared:'A colleague sent you this check-up.',sh2:'Shared report',li:'Share on LinkedIn',yours:'Do your own check-up →',
+ guests:'For your guests: the organiser orders the book from the publisher, and Sebastiaan signs it on the day.',
+ p1k:'For yourself',p1h:'The whole workshop, in one book.',p1t:'Every light on your dashboard has its own chapter in Redesign. Print, e-book and audiobook.',
+ p2k:'For your event',p2h:'Let your guests do this check-up.',p2t:'Sebastiaan tells the story behind the book, every guest takes home a signed copy, and the conversation carries on over lunch and dinner.',
+ invite:'Invite Sebastiaan',fee:'Booked directly from € 2,500, no agency fee, excluding travel and accommodation. Books for guests through the publisher.',
+ invSubj:'Invitation: the book and the story at our event',invBody:r=>'Hello Sebastiaan,\n\nI did the check-up from Redesign. My dashboard:\n\n'+r+'\nWe would like the book and your story at our event.\n\nEvent: \nDate and place: \nNumber of guests: \n\nKind regards,\n',
+ mailSubj:'An idea for our event: Redesign',
+ mailBody:(r,u)=>'Hi,\n\nI did the check-up from Redesign by Sebastiaan Hooft. My dashboard:\n\n'+r+'\nDo your own, ten questions: '+u+'\n\nAn idea for our event: let our guests do this check-up, invite Sebastiaan to tell the story behind the book, and give every guest a signed copy. He can be booked directly from € 2,500, with no agency fee.\n\nSebastiaan Hooft is in cc, for bookings.\n',
+ note:'Your answers stay in your browser until you share them.'
+}:{
+ F:{I:'Idee',T:'Team',P:'Planning',R:'Middelen',H:'Gezondheid'},
+ Q:[['Wat heb je op dit moment?',[['Een idee waar ik veel over nadenk',0],['Een bedrijf dat verkoopt, en ik doe nog veel zelf',1],['Een bedrijf dat draait als ik een week weg ben',2]],''],
+  ['Wie weet waar je mee bezig bent?',[['Iedereen die het wil horen',3],['Mijn team en een paar mentoren',2],['Een paar vertrouwelingen',1],['Niemand, tot het af is',0]],'I'],
+  ['Je bent morgen een maand weg. Wat gebeurt er?',[['Het loopt gewoon door',3],['Het loopt, met wat telefoontjes',2],['Veel ligt stil',1],['Een maand weg? Dat kan niet',0]],'T'],
+  ['Hoeveel mensen kun je deze week bellen met één lastige vraag?',[['Meer dan vijf',3],['Twee of drie',2],['Eén',1],['Ik los het liever zelf op',0]],'T'],
+  ['Hoe kwam je laatste goede kracht binnen?',[['We werkten eerst samen aan iets',3],['Via iemand uit mijn netwerk',2],['Cv, gesprek, contract',1],['Een vriend, familie of de goedkoopste optie',0]],'T'],
+  ['Kun je in één minuut vertellen waar je vandaan komt, waar je staat en waar je heen gaat?',[['Ja, en mijn team vertelt hetzelfde verhaal',3],['Ja, al zou mijn team het anders vertellen',2],['Het eerste deel wel',1],['Daar ben ik nog niet aan toegekomen',0]],'P'],
+  ['Hoe begint je werkdag?',[['Met de drie dingen die vandaag vooruit moeten',3],['Met een korte blik op de week',2],['Met de inbox',1],['Met het eerste brandje',0]],'P'],
+  ['Weet je wat je mist om de volgende stap te zetten?',[['Ja, op papier, met een plan om het te krijgen',3],['Ja, het plan komt nog',2],['Vooral geld, denk ik',1],['Daar heb ik nog niet bij stilgestaan',0]],'R'],
+  ['Hoeveel uur werk je in een gewone week?',[['Minder dan 45',3],['45 tot 55',2],['55 tot 70',1],['Ik tel het niet meer',0]],'H'],
+  ['Je bent de CEO van je eigen leven. Welk cijfer geef je jezelf dit jaar?',[['8 of hoger',3],['7',2],['6',1],['Een onvoldoende',0]],'H']],
+ st:['In orde','Advies','Aandacht nodig'],off:'Nog niet gekeurd',
+ layer:['De basis: de dromers. Hier ontstaan ideeën. De valkuil: denken dat het idee alles is.','Het midden: een echt bedrijf, en je doet nog veel zelf. Hier gaat het om je team en het juiste DNA.','De top: een bedrijf dat duurzaam draait. De valkuil hier: denken dat je jezelf ervoor moet uitputten.'],
+ lay:['Idee','Bedrijf','Duurzaam'],pyr:'De piramide van de ondernemer',
+ ch:{I:['Hoofdstuk Idee','Een idee alleen is nooit genoeg. Het boek laat zien waarom je het juist deelt, en hoe je de juiste mensen eromheen verzamelt.'],
+  T:['Hoofdstuk Team','Eerst mentoren, dan professionals, dan medewerkers. Hoe je een mentor om een kwartier vraagt, waarom omzet per medewerker telt, en waarom aannemen op daten lijkt.'],
+  P:['Hoofdstuk Planning','Een tijdlijn in plaats van een ondernemingsplan: waar je vandaan komt, waar je staat, waar je heen gaat. Strategisch twee keer per jaar, tactisch per maand, operationeel per dag.'],
+  R:['Hoofdstuk Middelen','Het verschil tussen dromers en doeners: weten wat je mist, en een plan om het te krijgen.'],
+  H:['Hoofdstuk Gezondheid','Het boek noemt gezondheid het belangrijkste facet. Begin bij wat je gezond en gelukkig houdt, en pas je zakelijke doelen daarin.']},
+ allok:['Alle lampjes groen.','De vijf facetten verschuiven met elke fase van een bedrijf. Het boek helpt je om het zo te houden.'],
+ stamp:['Goedgekeurd','Goedgekeurd met advies','Naar de werkplaats'],rep:'Keuringsrapport',readFirst:'Lees eerst',also:'Daarna',
+ q:i=>'Vraag '+i+' van 10',back:'← Terug',start:'Start de APK →',again:'Opnieuw',copy:'Kopieer link',copied:'Gekopieerd',send:'Mail een collega',order:'Bestel het boek ↗',
+ shared:'Een collega stuurde je deze APK.',sh2:'Gedeeld rapport',li:'Deel op LinkedIn',yours:'Doe je eigen APK →',
+ guests:'Voor je gasten: de organisatie bestelt het boek bij de uitgever, en Sebastiaan signeert het op de dag zelf.',
+ p1k:'Voor jezelf',p1h:'De hele werkplaats, in één boek.',p1t:'Elk lampje op je dashboard heeft een eigen hoofdstuk in APK voor ondernemers.',
+ p2k:'Voor je evenement',p2h:'Laat je gasten deze APK doen.',p2t:'Sebastiaan vertelt het verhaal achter het boek, iedere gast gaat naar huis met een gesigneerd exemplaar, en het gesprek gaat verder aan de lunch en het diner.',
+ invite:'Nodig Sebastiaan uit',fee:'Rechtstreeks te boeken vanaf € 2.500, zonder bureaufee, exclusief reis en verblijf. Boeken voor gasten via de uitgever.',
+ invSubj:'Uitnodiging: het boek en het verhaal op ons evenement',invBody:r=>'Hallo Sebastiaan,\n\nIk deed de APK uit APK voor ondernemers. Mijn dashboard:\n\n'+r+'\nWe willen het boek en jouw verhaal graag op ons evenement.\n\nEvenement: \nDatum en plaats: \nAantal gasten: \n\nMet vriendelijke groet,\n',
+ mailSubj:'Idee voor ons evenement: APK voor ondernemers',
+ mailBody:(r,u)=>'Hoi,\n\nIk deed de APK uit het boek APK voor ondernemers van Sebastiaan Hooft. Mijn dashboard:\n\n'+r+'\nDoe hem zelf, tien vragen: '+u+'\n\nIdee voor ons evenement: laat onze gasten deze APK doen, nodig Sebastiaan uit om het verhaal achter het boek te vertellen, en geef iedere gast een gesigneerd exemplaar. Hij is rechtstreeks te boeken vanaf € 2.500, zonder bureaufee.\n\nSebastiaan Hooft staat in de cc, voor boekingen.\n',
+ note:'Je antwoorden blijven in je browser, tot je ze deelt.'};
+const FK=['I','T','P','R','H'],esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let A=[],step=-1,shared=false;
+const score=()=>{const s={},n={};FK.forEach(k=>{s[k]=0;n[k]=0});A.forEach((a,i)=>{const q=T.Q[i],f=q[2];if(f&&a!=null){s[f]+=q[1][a][1];n[f]++}});
+ const o={};FK.forEach(k=>o[k]=n[k]?s[k]/n[k]:null);return o};
+const lv=v=>v==null?-1:v>=2?0:v>=1?1:2;
+const layer=()=>{if(A[0]==null)return -1;const l=T.Q[0][1][A[0]][1],s=score();return l===1&&s.T>=2.5&&s.P>=2.5?2:l};
+function dash(big){const s=score(),L=layer();
+ return '<div class="akd'+(big?' big':'')+'" aria-live="polite"><div class="akl">'+FK.map(k=>{const v=lv(s[k]);return '<div class="lamp l'+v+'"><i aria-hidden="true"></i><b>'+T.F[k]+'</b><span class="mono">'+(v<0?T.off:T.st[v])+'</span></div>'}).join('')+'</div>'+
+ '<div class="akp"><svg viewBox="0 0 240 150" role="img" aria-label="'+T.pyr+'">'+[0,1,2].map(i=>{const yb=140-i*42,yt=yb-40,w=y=>Math.max(0,(y-14)/126*110),P=(x,y)=>x.toFixed(1)+','+y;
+  const pts=[P(120-w(yt),yt),P(120+w(yt),yt),P(120+w(yb),yb),P(120-w(yb),yb)].join(' ');
+  return '<polygon class="'+(i===L?'on':'')+'" points="'+pts+'"/><text x="120" y="'+(yb-(i===2?9:15))+'">'+T.lay[i]+'</text>'}).join('')+'</svg><span class="mono">'+T.pyr+'</span></div></div>'}
+function render(){let h;
+ if(step<0)h='<div class="akgrid"><div><p class="akintro">'+(EN?'Five facets, one pyramid. Takes two minutes.':'Vijf facetten, één piramide. Duurt twee minuten.')+'</p><div class="qacts"><button type="button" class="btn akgo">'+T.start+'</button></div><p class="qnote mono">'+T.note+'</p></div>'+dash()+'</div>';
+ else if(step<10){const q=T.Q[step];h='<div class="akgrid"><div><div class="qhead mono"><span>'+T.q(step+1)+'</span>'+(step?'<button type="button" class="qback akback">'+T.back+'</button>':'')+'</div><div class="qbar"><i style="--p:'+(step/10)+'"></i></div>'+
+  '<h3 class="qq" tabindex="-1">'+esc(q[0])+'</h3><div class="qopts akopts">'+q[1].map((o,i)=>'<button type="button" class="qopt'+(A[step]===i?' sel':'')+'" data-i="'+i+'"><kbd class="mono">'+(i+1)+'</kbd>'+esc(o[0])+'</button>').join('')+'</div></div>'+dash()+'</div>'}
+ else h=result();
+ box.innerHTML=h;wire()}
+function order(){const s=score();return FK.filter(k=>lv(s[k])>0).sort((a,b)=>s[a]-s[b]||(a==='H'?-1:b==='H'?1:0))}
+function summary(){const s=score();return FK.map(k=>T.F[k]+': '+T.st[lv(s[k])]).join('\n')+'\n'+(order().length?T.readFirst+': '+T.ch[order()[0]][0]+'\n':'')}
+const link=()=>SITE+'#apk='+A.join('');
+function result(){const s=score(),O=order(),worst=Math.max(...FK.map(k=>lv(s[k]))),L=layer(),
+ first=O[0],rest=O.slice(1);
+ return (shared?'<div class="qdemobar"><span class="mono">'+T.shared+'</span><button type="button" class="btn akmine">'+T.yours+'</button></div>':'')+
+ '<div class="akres"><div class="akrep"><div class="akhd mono"><span>'+T.rep+'</span><span>'+(shared?T.sh2:new Date().toLocaleDateString(EN?'en-GB':'nl-NL',{day:'numeric',month:'long',year:'numeric'}))+'</span></div>'+
+ '<p class="stamp s'+worst+'"><span>'+T.stamp[worst]+'</span></p>'+dash(1)+(L>=0?'<p class="aklay">'+esc(T.layer[L])+'</p>':'')+'</div>'+
+ '<div class="akadv">'+(first?'<h4 class="mono">'+T.readFirst+'</h4><div class="akch"><b>'+T.ch[first][0]+'</b><p>'+T.ch[first][1]+'</p></div>'+
+ (rest.length?'<h4 class="mono">'+T.also+'</h4>'+rest.slice(0,2).map(k=>'<div class="akch sm"><b>'+T.ch[k][0]+'</b><p>'+T.ch[k][1]+'</p></div>').join(''):''):'<div class="akch"><b>'+T.allok[0]+'</b><p>'+T.allok[1]+'</p></div>')+
+ '</div></div>'+paths()}
+function paths(){const cov=(document.querySelector('.books img')||{}).src||'';
+ return '<div class="akpaths"><div class="akpath"><p class="mono">'+T.p1k+'</p>'+(cov?'<img src="'+cov+'" alt="" width="120" loading="lazy">':'')+'<h4>'+T.p1h+'</h4><p>'+T.p1t+'</p><a class="btn" href="'+BOOK+'" target="_blank" rel="noopener">'+T.order+'</a></div>'+
+ '<div class="akpath ev"><p class="mono">'+T.p2k+'</p><h4>'+T.p2h+'</h4><p>'+T.p2t+'</p><div class="qacts"><a class="btn" href="mailto:info@apkvoorondernemers.nl?subject='+encodeURIComponent(T.invSubj)+'&body='+encodeURIComponent(T.invBody(summary()))+'">'+T.invite+'</a>'+
+ '<a class="btn ghost" href="mailto:?cc=info@apkvoorondernemers.nl&subject='+encodeURIComponent(T.mailSubj)+'&body='+encodeURIComponent(T.mailBody(summary(),link()))+'">'+T.send+'</a></div><p class="mono qfee">'+T.fee+'</p></div></div>'+
+ '<div class="qacts akmore"><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(SITE+SEC)+'" target="_blank" rel="noopener" class="akli">'+T.li+' ↗</a><button type="button" class="akcopy">'+T.copy+'</button><button type="button" class="akagain">'+T.again+'</button></div>'}
+function focus(){const h=box.querySelector('.qq');if(h)h.focus({preventScroll:true});const r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)box.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function finish(){step=10;history.replaceState(null,'',location.pathname+'#apk='+A.join(''));render();focus()}
+function wire(){const q=s=>box.querySelector(s);
+ q('.akgo')&&(q('.akgo').onclick=()=>{step=0;render();focus()});
+ q('.akback')&&(q('.akback').onclick=()=>{step--;render();focus()});
+ box.querySelectorAll('.akopts .qopt').forEach(b=>b.onclick=()=>{A[step]=+b.dataset.i;A.length=Math.max(A.length,step+1);
+  box.querySelectorAll('.akopts .qopt').forEach(x=>x.classList.toggle('sel',x===b));
+  const d=box.querySelector('.akd');if(d)d.outerHTML=dash();
+  setTimeout(()=>{if(step<9){step++;render();focus()}else finish()},RM?60:420)});
+ q('.akcopy')&&(q('.akcopy').onclick=e=>{const b=e.currentTarget,v=link();(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{b.textContent=T.copied}).catch(()=>{prompt('',v)})});
+ q('.akagain')&&(q('.akagain').onclick=()=>{A=[];shared=false;step=0;history.replaceState(null,'',location.pathname);render();focus()});
+ q('.akmine')&&(q('.akmine').onclick=()=>{A=[];shared=false;step=0;history.replaceState(null,'',location.pathname);render();focus()})}
+document.addEventListener('keydown',e=>{if(step<0||step>9||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||''))return;const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const b=box.querySelectorAll('.akopts .qopt')[+e.key-1];if(b){e.preventDefault();b.click()}});
+const m=location.hash.match(/apk=([0-3]{10})/);
+if(m){A=[...m[1]].map(Number);if(A[0]<=2){shared=true;step=10;render();setTimeout(()=>box.closest('section').scrollIntoView(),60);return}A=[]}
+render()})();
