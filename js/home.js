@@ -336,6 +336,7 @@ function summary(){const s=score();return FK.map(k=>T.F[k]+': '+T.st[lv(s[k])]).
 const link=()=>SITE+'#apk='+A.join('');
 function result(){const s=score(),O=order(),worst=Math.max(...FK.map(k=>lv(s[k]))),L=layer(),
  first=O[0],rest=O.slice(1);
+ if(!shared){try{sessionStorage.setItem('apkr',JSON.stringify({o:O,w:worst}))}catch(e){}}
  return (shared?'<div class="qdemobar"><span class="mono">'+T.shared+'</span><button type="button" class="btn akmine">'+T.yours+'</button></div>':'')+
  '<div class="akres"><div class="akrep"><div class="akhd mono"><span>'+T.rep+'</span><span>'+(shared?T.sh2:new Date().toLocaleDateString(EN?'en-GB':'nl-NL',{day:'numeric',month:'long',year:'numeric'}))+'</span></div>'+
  '<p class="stamp s'+worst+'"><span>'+T.stamp[worst]+'</span></p>'+dash(1)+(L>=0?'<p class="aklay">'+esc(T.layer[L])+'</p>':'')+'</div>'+
@@ -346,7 +347,7 @@ function paths(){const cov=(document.querySelector('.books img')||{}).src||box.d
  return '<div class="akpaths"><div class="akpath"><p class="mono">'+T.p1k+'</p>'+(cov?'<img src="'+cov+'" alt="" width="120" loading="lazy">':'')+'<h4>'+T.p1h+'</h4><p>'+T.p1t+'</p><a class="btn" href="'+BOOK+'" target="_blank" rel="noopener">'+T.order+'</a></div>'+
  '<div class="akpath ev"><p class="mono">'+T.p2k+'</p><h4>'+T.p2h+'</h4><p>'+T.p2t+'</p><div class="qacts"><a class="btn" href="mailto:info@apkvoorondernemers.nl?subject='+encodeURIComponent(T.invSubj)+'&body='+encodeURIComponent(T.invBody(summary()))+'">'+T.invite+'</a>'+
  '<a class="btn ghost" href="mailto:?cc=info@apkvoorondernemers.nl&subject='+encodeURIComponent(T.mailSubj)+'&body='+encodeURIComponent(T.mailBody(summary(),link()))+'">'+T.send+'</a></div><p class="mono qfee">'+T.fee+'</p></div></div>'+
- '<div class="qacts akmore"><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(SITE)+'" target="_blank" rel="noopener" class="akli">'+T.li+' ↗</a><button type="button" class="akcopy">'+T.copy+'</button><button type="button" class="akagain">'+T.again+'</button></div>'}
+ (EN?'<p class="bkreview">Read it already? One honest review on Amazon helps the next entrepreneur find it. <a href="https://www.amazon.com/review/create-review?asin=1544501366" target="_blank" rel="noopener">Write a review ↗</a></p>':'')+'<div class="qacts akmore"><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(SITE)+'" target="_blank" rel="noopener" class="akli">'+T.li+' ↗</a><button type="button" class="akcopy">'+T.copy+'</button><button type="button" class="akagain">'+T.again+'</button></div>'}
 function focus(){const h=box.querySelector('.qq');if(h)h.focus({preventScroll:true});const r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)box.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
 function finish(){step=10;history.replaceState(null,'',location.pathname+'#apk='+A.join(''));render();focus()}
 function wire(){const q=s=>box.querySelector(s);
@@ -363,3 +364,116 @@ document.addEventListener('keydown',e=>{if(step<0||step>9||e.metaKey||e.ctrlKey|
 const m=location.hash.match(/apk=([0-3]{10})/);
 if(m){A=[...m[1]].map(Number);if(A[0]<=2){shared=true;step=10;render();setTimeout(()=>box.closest('section').scrollIntoView(),60);return}A=[]}
 render()})();
+
+/* Amazon store per visitor (client-side only, nothing sent) + guest-book calculator (9 Dec 2026) */
+(function(){
+  var ASIN='1544501366';
+  var L=(navigator.languages&&navigator.languages[0]||navigator.language||'en-US').toLowerCase();
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  var reg=(L.split('-')[1]||'');
+  var map={gb:'co.uk',ie:'co.uk',de:'de',at:'de',ch:'de',fr:'fr',es:'es',it:'it',ca:'ca',au:'com.au',in:'in',se:'se',pl:'pl',mx:'com.mx',br:'com.br',jp:'co.jp'};
+  var tld=map[reg];
+  if(!tld){var lg=L.split('-')[0];tld={de:'de',fr:'fr',es:'es',it:'it',sv:'se',pl:'pl'}[lg];
+    if(!tld&&/^Europe\/London|^Europe\/Dublin/.test(tz))tld='co.uk';
+    if(!tld&&/^Europe\/Madrid|^Atlantic\/Canary/.test(tz))tld='es';
+    if(!tld&&/^Europe\/Berlin|^Europe\/Vienna|^Europe\/Zurich/.test(tz))tld='de';}
+  /* Dutch visitors: Atlas Contact stays the route (his wish); everyone else: their own Amazon store */
+  var dutch=reg==='nl'||L.split('-')[0]==='nl'||(!reg&&/^Europe\/Amsterdam/.test(tz));
+  if(dutch)tld=null;
+  function fix(a){if(tld&&a&&a.href&&a.href.indexOf('amazon.com/')>-1&&a.href.indexOf(ASIN)>-1)a.href=a.href.replace('amazon.com/','amazon.'+tld+'/');}
+  document.querySelectorAll('a[href*="amazon.com/"]').forEach(fix);
+  document.addEventListener('mousedown',function(e){fix(e.target.closest&&e.target.closest('a'));},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Enter')fix(e.target.closest&&e.target.closest('a'));},true);
+
+  document.querySelectorAll('.gcalc').forEach(function(box){
+    var NL=box.dataset.lang==='nl',inp=box.querySelector('input'),b=box.querySelector('.gcb'),pr=box.querySelector('.gcp'),m=box.querySelector('.gcmail'),mode='ev',lab=box.querySelector('label'),tabs=box.querySelectorAll('.gctab');
+    tabs.forEach(function(t){t.addEventListener('click',function(){mode=t.dataset.m;tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
+      lab.textContent=mode==='ev'?(NL?'Aantal gasten':'Number of guests'):(NL?'Aantal mensen in je team':'People in your team');
+      if(mode==='team'&&+inp.value>=150)inp.value=25;if(mode==='ev'&&+inp.value<50)inp.value=150;
+      m.textContent=mode==='ev'?(NL?'Nodig Sebastiaan uit, met boeken →':'Invite Sebastiaan, with books →'):(NL?'Vraag de boeken voor je team aan →':'Request books for your team →');up();});});
+    function fmt(n){return n.toLocaleString(NL?'nl-NL':'en-GB');}
+    function up(){var n=Math.max(0,Math.min(5000,parseInt(inp.value,10)||0));
+      b.textContent=fmt(n)+(mode==='ev'?(NL?' gesigneerde boeken':' signed books'):(NL?' boeken voor je team':' books for your team'));
+      pr.textContent=(NL?'ongeveer € ':'about € ')+fmt(n*15<1000?n*15:Math.round(n*15/50)*50)+(NL?' via de uitgever':' through the publisher');
+      if(mode==='team'){var ts=NL?'Boeken voor ons team ('+n+')':'Books for our team ('+n+')';
+        var tb=NL?'Beste Sebastiaan,\n\nWe willen APK voor ondernemers graag aan ons team geven: ongeveer '+n+' exemplaren.\n\nBedrijf:\nGewenste leverdatum:\nInteresse in een sessie met jou erbij: ja / nee\n\nGroet,\n'
+                 :'Dear Sebastiaan,\n\nWe would like to give Redesign to our team: about '+n+' copies.\n\nCompany:\nPreferred delivery date:\nInterested in a session with you: yes / no\n\nBest regards,\n';
+        m.href='mailto:info@apkvoorondernemers.nl?subject='+encodeURIComponent(ts)+'&body='+encodeURIComponent(tb);return;}
+      var sub=NL?'Uitnodiging: evenement met '+n+' gasten':'Invitation: event with '+n+' guests';
+      var body=NL?'Beste Sebastiaan,\n\nWe organiseren een evenement met ongeveer '+n+' gasten en willen je graag uitnodigen, met een gesigneerd boek voor iedere gast.\n\nDatum:\nPlaats:\nWie zijn de gasten:\n\nGroet,\n'
+                 :'Dear Sebastiaan,\n\nWe are organising an event with about '+n+' guests and would like to invite you, with a signed book for every guest.\n\nDate:\nPlace:\nWho the guests are:\n\nBest regards,\n';
+      m.href='mailto:info@apkvoorondernemers.nl?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);}
+    inp.addEventListener('input',up);up();
+  });
+})();
+
+/* book page: remember the visitor's own APK result (session storage only) */
+(function(){var y=document.querySelector('.bkyou');if(!y)return;var r=null;try{r=JSON.parse(sessionStorage.getItem('apkr')||'null')}catch(e){}
+  if(!r||!r.o||!r.o.length)return;var NL=y.dataset.lang==='nl',k=r.o[0],li=document.querySelector('.bkfacets li[data-k="'+k+'"]');if(!li)return;
+  var name=li.querySelector('b').textContent;li.classList.add('you');
+  y.querySelector('.bkyh').textContent=NL?'Jouw APK: begin bij '+name+'.':'Your check-up: start with '+name+'.';
+  y.querySelector('.bkyt').textContent=NL?'Dat lampje stond bij jou het minst op groen. Dit hoofdstuk is het eerste dat je openslaat.':'That light was furthest from green for you. This is the first chapter to open.';
+  y.hidden=false;})();
+
+/* question-guide tools (9 Dec 2026): everything stays in the browser */
+(function(){
+  function copy(txt,btn){var done=function(){var o=btn.textContent;btn.textContent=btn.dataset.ok||'✓';setTimeout(function(){btn.textContent=o},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done();}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  /* mentor message */
+  document.querySelectorAll('.mtool').forEach(function(box){var NL=box.dataset.lang==='nl',out=box.querySelector('.mtout'),btn=box.querySelector('.mtcopy');btn.dataset.ok=NL?'Gekopieerd':'Copied';
+    function v(id){return (box.querySelector('#'+id).value||'').trim()}
+    function txt(){var who=v('mt-who')||(NL?'[naam]':'[name]'),why=v('mt-why'),q=v('mt-q')||(NL?'[je vraag]':'[your question]'),me=v('mt-me')||(NL?'[jouw naam]':'[your name]');
+      return NL?('Beste '+who+',\n\nIk stel een team van mentoren samen om te groeien, als ondernemer en als mens.'+(why?' Ik denk aan jou omdat '+why+'.':'')+'\n\nMag ik vijftien tot dertig minuten van je tijd om één of twee vragen te stellen?\n\n'+q+'\n\nEn daarna mijn derde vraag: wat kan ik voor jou doen?\n\nHartelijke groet,\n'+me)
+               :('Dear '+who+',\n\nI am building a team of mentors to help me grow as an entrepreneur and as a person.'+(why?' I thought of you because '+why+'.':'')+'\n\nCould I have fifteen to thirty minutes of your time to ask one or two questions?\n\n'+q+'\n\nAnd then my third question: what can I do for you?\n\nBest regards,\n'+me)}
+    function up(){out.innerHTML='<pre>'+esc(txt())+'</pre>'}
+    box.addEventListener('input',up);btn.addEventListener('click',function(){copy(txt(),btn)});up();});
+
+  /* idea check */
+  document.querySelectorAll('.itool').forEach(function(box){var NL=box.dataset.lang==='nl',out=box.querySelector('.gtout'),qs=box.querySelectorAll('.icq');
+    var tips=NL?['Vertel het deze week aan vijf mensen uit je doelgroep.','Vraag door: wat zouden ze missen, wat vinden ze niks?','Zoek via LinkedIn één persoon die in de branche werkt, en vraag om een kwartier.','Begin je team van mentoren: één persoon per kennisgat.','Maak je middelenlijst: wat heb je, wat mis je, wie kan helpen.','Wat houdt je tegen? Het boek laat zien waarom openheid je sterker maakt.']
+              :['Tell five people from your audience this week.','Dig deeper: what would they miss, what do they dislike?','Find one person in the industry on LinkedIn and ask for fifteen minutes.','Start your team of mentors: one person per knowledge gap.','Build your resources list: what you have, what you miss, who can help.','What is holding you back? The book shows why openness makes you stronger.'];
+    var links=[null,null,null,NL?'../mentor-vragen/':'../ask-a-mentor/',NL?'../middelen-plan/':'../resources-plan/',null];
+    function up(){var ans=[].map.call(qs,function(q){var b=q.querySelector('[aria-pressed="true"]');return b?+b.dataset.v:null});
+      var n=ans.filter(function(a){return a!==null}).length,y=ans.filter(function(a){return a===1}).length;if(!n){out.innerHTML='';return}
+      var miss=ans.map(function(a,i){return a===0?i:-1}).filter(function(i){return i>=0});
+      var head=n<6?(NL?'Nog '+(6-n)+' vragen.':(6-n)+' to go.'):(y>=5?(NL?'Je idee staat in goede grond.':'Your idea is in good soil.'):y>=3?(NL?'Een begin. Hier groeit het verder:':'A start. This is where it grows:'):(NL?'Het idee is er, de grond nog niet. Begin hier:':'The idea is there, the soil isn’t yet. Start here:'));
+      out.innerHTML='<p class="gth"><b>'+y+(NL?' van 6':' of 6')+'</b> · '+head+'</p>'+(miss.length?'<ul class="gtips">'+miss.map(function(i){return '<li>'+tips[i]+(links[i]?' <a href="'+links[i]+'">→</a>':'')+'</li>'}).join('')+'</ul>':'');}
+    qs.forEach(function(q){q.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){q.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});up();})})});});
+
+  /* time line */
+  document.querySelectorAll('.ttool').forEach(function(box){var NL=box.dataset.lang==='nl',out=box.querySelector('.gtout'),btn=box.querySelector('.gtcopy'),ta=box.querySelectorAll('textarea'),dots=box.querySelectorAll('.tlline span');btn.dataset.ok=NL?'Gekopieerd':'Copied';
+    var lab=NL?['Waar we vandaan komen','Waar we nu staan','Waar we heen gaan']:['Where we come from','Where we are now','Where we are going'];
+    function txt(){var a=[].map.call(ta,function(t){return t.value.trim()});
+      return lab.map(function(l,i){return l+': '+(a[i]||'…')}).join('\n')+'\n\n'+(NL?'Strategisch: twee keer per jaar · tactisch: elke maand · operationeel: elke dag':'Strategic: twice a year · tactical: every month · operational: every day')}
+    function up(){var a=[].map.call(ta,function(t){return t.value.trim()}),w=a.join(' ').split(/\s+/).filter(Boolean).length;
+      dots.forEach(function(d,i){d.classList.toggle('on',!!a[i])});
+      out.innerHTML='<pre>'+esc(txt())+'</pre><p class="mono gtsec">'+(NL?'Ongeveer '+Math.max(1,Math.round(w/2.5))+' seconden hardop':'About '+Math.max(1,Math.round(w/2.5))+' seconds out loud')+(w/2.5>60?(NL?' · korter maken, het moet in één minuut':' · make it shorter, it should fit in one minute'):'')+'</p>'}
+    box.addEventListener('input',up);btn.addEventListener('click',function(){copy(txt(),btn)});up();});
+
+  /* resources list */
+  document.querySelectorAll('.rtool').forEach(function(box){var NL=box.dataset.lang==='nl',list=box.querySelector('.rtlist'),out=box.querySelector('.gtout'),btn=box.querySelector('.gtcopy'),go=box.querySelector('.rtgo'),W=box.querySelector('#rt-what'),C=box.querySelector('#rt-cat'),H=box.querySelector('#rt-who'),items=[];btn.dataset.ok=NL?'Gekopieerd':'Copied';
+    try{items=JSON.parse(sessionStorage.getItem('rt')||'[]')}catch(e){}
+    function save(){try{sessionStorage.setItem('rt',JSON.stringify(items))}catch(e){}}
+    function txt(){return items.map(function(it,i){return (i+1)+'. '+it.w+' ('+it.c+')'+(it.h?' · '+(NL?'hulp: ':'help: ')+it.h:'')+(it.d?' ✓':'')}).join('\n')}
+    function draw(){list.innerHTML=items.map(function(it,i){return '<li class="'+(it.d?'done':'')+'"><label><input type="checkbox" data-i="'+i+'"'+(it.d?' checked':'')+'> <b>'+esc(it.w)+'</b></label><span class="mono">'+esc(it.c)+(it.h?' · '+esc(it.h):'')+'</span><button type="button" class="rtx" data-i="'+i+'" aria-label="'+(NL?'Verwijder':'Remove')+'">×</button></li>'}).join('');
+      var open=items.filter(function(it){return !it.d}),noHelp=open.filter(function(it){return !it.h}).length;
+      out.innerHTML=items.length?'<p class="gth"><b>'+open.length+(NL?' open':' open')+'</b> · '+(noHelp?(NL?noHelp+' zonder iemand die helpt. Zoek daar een mentor voor. <a href="../mentor-vragen/">Zo vraag je het →</a>':noHelp+' without anyone to help. Find a mentor for those. <a href="../ask-a-mentor/">How to ask →</a>'):(NL?'Bij alles staat iemand die kan helpen. Dat is een doener.':'Everything has someone who can help. That’s a doer.'))+'</p>':'';save();}
+    go.addEventListener('click',function(){var w=W.value.trim();if(!w){W.focus();return}items.push({w:w,c:C.value,h:H.value.trim(),d:false});W.value='';H.value='';W.focus();draw();});
+    W.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go.click()}});
+    list.addEventListener('click',function(e){var x=e.target.closest('.rtx');if(x){items.splice(+x.dataset.i,1);draw();}});
+    list.addEventListener('change',function(e){var c=e.target;if(c.dataset.i!=null){items[+c.dataset.i].d=c.checked;draw();}});
+    btn.addEventListener('click',function(){copy(txt(),btn)});draw();});
+
+  /* week */
+  document.querySelectorAll('.wtool').forEach(function(box){var NL=box.dataset.lang==='nl',out=box.querySelector('.gtout'),bar=box.querySelector('.wkbar'),rs=box.querySelectorAll('input[type=range]');
+    var col=['var(--deep)','var(--blue)','#A9A9AE','#D5D5D9','#0B0B0C'];
+    function up(){var v=[].map.call(rs,function(r){r.nextElementSibling.textContent=r.value;return +r.value}),tot=v.reduce(function(a,b){return a+b},0),free=168-tot,work=v[4];
+      bar.innerHTML=v.map(function(x,i){return '<span style="width:'+(Math.max(0,x)/Math.max(168,tot)*100)+'%;background:'+col[i]+'"></span>'}).join('')+(free>0?'<span class="free" style="width:'+(free/168*100)+'%"></span>':'');
+      var msg;if(free<0)msg=NL?'Je week heeft '+(-free)+' uur meer nodig dan er zijn. Iets moet eruit, en volgens het boek is dat niet je slaap.':'Your week needs '+(-free)+' hours more than it has. Something has to go, and according to the book that is not your sleep.';
+      else if(work>60)msg=NL?work+' uur werk. Wat zou je team of een mentor kunnen overnemen?':work+' hours of work. What could your team or a mentor take over?';
+      else msg=NL?free+' uur over voor de rest van je leven. Zet eerst in je agenda wat je gezond houdt, de rest past daarin.':free+' hours left for the rest of your life. Put what keeps you healthy in your calendar first; the rest fits around it.';
+      out.innerHTML='<p class="gth"><b>'+tot+' / 168</b> · '+msg+'</p>'}
+    box.addEventListener('input',up);up();});
+})();
