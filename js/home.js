@@ -17,17 +17,7 @@ const btn=document.getElementById('nowbtn');if(btn){btn.textContent=T.btn(now);b
 const e=document.getElementById('echo');if(e){e.innerHTML=T.read(now)+T.m[key];e.hidden=false}
 })();
 /* remember an explicit language choice (only used to send returning visitors to /en/) */
-document.querySelectorAll('.langsw a[data-lang],.bkdots a[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}}));
-/* Book carousel: the other edition peeks beside the cover; choosing it swaps the book and the whole site's language. */
-(function(){const car=document.querySelector('.bkcar');if(!car)return;const cur=car.dataset.cur;
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function go(a){const l=a.dataset.lang;if(!l||l===cur)return false;try{localStorage.setItem('lang',l);sessionStorage.setItem('bkswap','1')}catch(e){}
-  if(rm){location.href=a.getAttribute('href');return true}car.classList.add('swapping');setTimeout(()=>{location.href=a.getAttribute('href')},560);return true}
-document.querySelectorAll('.bkcar a[data-lang],.bkalso .bkswap').forEach(a=>a.addEventListener('click',ev=>{if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;if(a.dataset.lang===cur){ev.preventDefault();return}ev.preventDefault();go(a)}));
-let x0=null,y0=0;car.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-car.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){const alt=car.querySelector('.bk.alt');if(alt)go(alt)}},{passive:true});
-})();
+document.querySelectorAll('.langsw a[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}}));
 /* Showreel: YouTube loads only after a click, via youtube-nocookie. */
 document.querySelectorAll('.facade[data-yt]').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'Showreel';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)}));
 /* De generale repetitie: the organiser builds the day, then plays it back through the guests' eyes.
