@@ -145,7 +145,7 @@ const head=()=>'<div class="qhead mono"><span>'+T.step(step+1)+'</span>'+(ret?'<
 const nextBtn=ok=>'<div class="qacts"><button type="button" class="btn qnext"'+(ok?'':' disabled')+'>'+(ret?T.toRes:T.next)+'</button></div>';
 function render(){let h='';
  if(step===-1){const s0=S;S=JSON.parse(JSON.stringify(DEMO));const tz=curve().svg.replace(/<ol class="says">.*$/,'').replace('<svg class="gr"','<svg class="gr done"').replace(/class="mk"/g,'class="mk on"');S=s0;
-  h='<div class="qintro"><button type="button" class="btn qdemo">'+T.demo+' ▶</button><button type="button" class="btn ghost qbegin">'+T.start+'</button></div><button type="button" class="qtease qdemo" aria-label="'+T.demo+'" tabindex="-1">'+tz+'</button>'}
+  h='<div class="qintro"><button type="button" class="btn qdemo">'+T.demo+' ▶</button><button type="button" class="btn ghost qbegin">'+T.start+'</button></div><button type="button" class="qtease qdemo" aria-hidden="true" tabindex="-1">'+tz+'</button>'}
  else if(step===0)h=head()+'<h3 class="qq">'+T.q1+'</h3><p class="qsub mono">'+T.multi+'</p>'+chips(T.aud,S.a,1)+nextBtn(S.a.length);
  else if(step===1)h=head()+'<h3 class="qq">'+T.q2+'</h3>'+chips(T.fam,[S.f],0)+(ret?nextBtn(1):'');
  else if(step===2)h=head()+'<h3 class="qq">'+T.q3+'</h3><p class="qsub mono">'+T.multi+'</p>'+chips(T.why,S.r,1)+nextBtn(S.r.length);

@@ -67,7 +67,7 @@ p{text-wrap:pretty}
 .clock.late .t span{animation:beat .469s steps(1) infinite}
 @keyframes beat{50%{opacity:.1}}
 .slots{list-style:none;padding:0}
-.slot{min-height:46vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:40px 0;opacity:.6;transition:opacity .5s}
+.slot{min-height:46vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:40px 0;opacity:.75;transition:opacity .5s}
 .slot.on{opacity:1}
 .slot>.mono{color:var(--ink);align-self:flex-start;border-bottom:4px solid var(--blue);padding-bottom:2px}
 .slot h3{font-size:clamp(30px,3.4vw,46px);margin-top:14px}
@@ -554,3 +554,40 @@ footer .nodata a{color:var(--ink);text-decoration:underline;text-decoration-colo
 .gturn{font-size:24px;line-height:1.45;max-width:820px;margin:0}
 @media (max-width:700px){.gturn{font-size:20px}}
 .tintro .astory{max-width:62ch;margin-top:20px;font-size:17px;line-height:1.6;color:var(--ink2)}
+/* ---------- BOOK HERO (16 Dec 2026): the book opens the site ---------- */
+.bookhero .cover{grid-column:2;grid-row:1;background:var(--sky);display:grid;place-items:center;padding:clamp(40px,6vw,96px) clamp(24px,4vw,64px)}
+.bookhero .cover a{display:block;width:min(380px,78%)}
+.bookhero .cover img{display:block;width:100%;height:auto;box-shadow:0 1px 0 rgba(11,11,12,.08),0 40px 60px -18px rgba(8,60,100,.45);animation:bookin 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bookin{from{opacity:0;translate:0 40px;rotate:-2deg}to{opacity:1;translate:0 0;rotate:0deg}}
+.bookhero h1{max-width:12ch}
+.evhero{border-top:1px solid var(--line)}
+.evhero h2{font-size:clamp(38px,5.2vw,80px);max-width:13ch;font-weight:850;line-height:1.02;letter-spacing:-.03em}
+.evhero h2 .main{display:block}
+.evhero h2 .main::after{content:"";display:block;width:2.2em;height:.16em;background:var(--blue);margin-top:.28em}
+.evhero .lede,.evhero .acts,.evhero .who,.evhero .pre{animation:none}
+.evhero picture img{animation:none}
+.evhero .wrap{padding-top:clamp(48px,7vw,96px)}
+@media (max-width:900px){
+  .bookhero .cover{grid-column:1;grid-row:1;padding:28px 24px 24px}
+  .bookhero .cover a{width:min(190px,46vw)}
+  .bookhero .wrap{grid-row:2}
+  .evhero .wrap{padding-top:28px}
+}
+.bookhero .wrap{align-self:center}
+.bkalso{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;font-size:13px;color:var(--ink3);animation:fadein 1s 1.6s both}
+.bkalso a{color:var(--ink);font-weight:600}
+@media (max-width:900px){
+  .bookhero .cover{padding:22px 24px 20px}
+  .bookhero .cover a{width:min(128px,34vw)}
+  .bookhero .wrap{padding-top:22px}
+  .bookhero h1{font-size:clamp(40px,11vw,56px)}
+}
+@media (max-width:900px){
+  .bookhero .cover{padding:18px 24px 16px}
+  .bookhero .cover a{width:min(104px,28vw)}
+  .bookhero .wrap{padding-top:18px}
+  .bookhero .who{margin-bottom:10px}
+  .bookhero h1 .main::after{margin-top:.2em}
+  .bookhero .lede{font-size:17px}
+  .bookhero .acts{margin-top:22px}
+}
