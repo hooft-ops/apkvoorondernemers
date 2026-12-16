@@ -17,7 +17,17 @@ const btn=document.getElementById('nowbtn');if(btn){btn.textContent=T.btn(now);b
 const e=document.getElementById('echo');if(e){e.innerHTML=T.read(now)+T.m[key];e.hidden=false}
 })();
 /* remember an explicit language choice (only used to send returning visitors to /en/) */
-document.querySelectorAll('.langsw a[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}}));
+document.querySelectorAll('.langsw a[data-lang],.bkdots a[data-lang]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}}));
+/* Book carousel: the other edition peeks beside the cover; choosing it swaps the book and the whole site's language. */
+(function(){const car=document.querySelector('.bkcar');if(!car)return;const cur=car.dataset.cur;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(a){const l=a.dataset.lang;if(!l||l===cur)return false;try{localStorage.setItem('lang',l);sessionStorage.setItem('bkswap','1')}catch(e){}
+  if(rm){location.href=a.getAttribute('href');return true}car.classList.add('swapping');setTimeout(()=>{location.href=a.getAttribute('href')},560);return true}
+document.querySelectorAll('.bkcar a[data-lang],.bkalso .bkswap').forEach(a=>a.addEventListener('click',ev=>{if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;if(a.dataset.lang===cur){ev.preventDefault();return}ev.preventDefault();go(a)}));
+let x0=null,y0=0;car.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+car.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){const alt=car.querySelector('.bk.alt');if(alt)go(alt)}},{passive:true});
+})();
 /* Showreel: YouTube loads only after a click, via youtube-nocookie. */
 document.querySelectorAll('.facade[data-yt]').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'Showreel';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)}));
 /* De generale repetitie: the organiser builds the day, then plays it back through the guests' eyes.
@@ -382,6 +392,9 @@ render()})();
   if(dutch)tld=null;
   function fix(a){if(tld&&a&&a.href&&a.href.indexOf('amazon.com/')>-1&&a.href.indexOf(ASIN)>-1)a.href=a.href.replace('amazon.com/','amazon.'+tld+'/');}
   document.querySelectorAll('a[href*="amazon.com/"]').forEach(fix);
+  /* Audible: the Redesign page in the visitor's own store (author page as fallback) */
+  var AUD={'co.uk':'co.uk/pd/B0CV63NDMC','de':'de/pd/B0CV6448SL','fr':'fr/pd/B0CV63V29K','es':'es/pd/B0CV63M1GT','it':'it/pd/B0CV63NDMC','ca':'ca/pd/B0CV63RGL5','com.au':'com.au/pd/B0CV65X2M8','co.jp':'co.jp/pd/B0CV646G2J','com.br':'com.br/pd/B0CV649K94','in':'in/pd/B0CV63NDMC'}[map[reg]||tld];
+  if(AUD)document.querySelectorAll('a.aud').forEach(function(a){a.href='https://www.audible.'+AUD});
   document.addEventListener('mousedown',function(e){fix(e.target.closest&&e.target.closest('a'));},true);
   document.addEventListener('keydown',function(e){if(e.key==='Enter')fix(e.target.closest&&e.target.closest('a'));},true);
 
