@@ -480,3 +480,8 @@ render()})();
       out.innerHTML='<p class="gth"><b>'+tot+' / 168</b> · '+msg+'</p>'}
     box.addEventListener('input',up);up();});
 })();
+
+/* Film: plays only after a click (preload none); the "Nu" label carries the current month, so the page reads as today */
+document.querySelectorAll('.fplayer').forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('.fplay');if(!v||!b)return;
+  b.addEventListener('click',function(){f.classList.add('on');v.controls=true;v.play();v.focus()});v.addEventListener('play',function(){f.classList.add('on');v.controls=true});});
+document.querySelectorAll('[data-now]').forEach(function(e){try{var l=e.dataset.now,m=new Date().toLocaleDateString(l==='nl'?'nl-NL':'en-GB',{month:'long',year:'numeric'});e.textContent=(l==='nl'?'Nu · ':'Now · ')+m}catch(x){}});

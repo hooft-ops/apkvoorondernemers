@@ -600,3 +600,27 @@ footer .nodata a{color:var(--ink);text-decoration:underline;text-decoration-colo
 .book figcaption .bklisten{margin-top:6px;font-size:12px}.book figcaption .bklisten a{margin-top:0;font-weight:400}
 .bookhero .bklisten{animation:fadein 1s 1.5s both;max-width:520px}
 @media (max-width:900px){.bookhero .cover a{width:min(120px,32vw)}}
+/* ---------- FILM 2026 (17 Dec 2026): A Different Rhythm, self-hosted ---------- */
+.film26{background:var(--ink);color:#fff}
+.film26 .wrap{padding-block:clamp(48px,7vw,104px)}
+.film26 .flbl{font-size:12px;letter-spacing:.06em;color:#A9A9AE;margin:0 0 16px}
+.fplayer{position:relative;margin:0}
+.fplayer video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;object-fit:cover}
+.fplay{position:absolute;inset:0 0 auto 0;aspect-ratio:16/9;width:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.fplay i{width:84px;height:84px;border-radius:50%;background:rgba(11,11,12,.55);backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .25s,background .25s}
+.fplay i::after{content:"";border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff;margin-left:6px}
+.fplay:hover i,.fplay:focus-visible i{transform:scale(1.06);background:rgba(11,11,12,.75)}
+.fplayer.on .fplay{display:none}
+.fplayer figcaption{margin-top:14px;font-size:15px;color:#C9C9CE}
+.fplayer figcaption i{color:#fff;font-style:normal;font-weight:600}
+@media (max-width:700px){.fplay i{width:64px;height:64px}}
+/* ---------- KNOWLEDGE LAYER (17 Dec 2026) ---------- */
+.know .kp{max-width:68ch;font-size:17px;line-height:1.65;color:var(--ink2);margin:0 0 16px}
+.know .kfaq h3{font-size:19px;margin:28px 0 6px;max-width:60ch}
+.know .kfaq p{max-width:68ch;margin:0;color:var(--ink2);line-height:1.6}
+.kshops{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:12px}
+.kshop b{display:block;font-size:18px;margin-bottom:6px}
+.kshop p{display:flex;flex-direction:column;gap:2px;margin:0}
+.kshop a{padding:8px 0;font-weight:600}
+.know .thow h2{font-size:clamp(30px,3.6vw,48px);margin:clamp(56px,6vw,88px) 0 18px}
+.know .thow h2:first-child{margin-top:0}
