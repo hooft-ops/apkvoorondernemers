@@ -625,13 +625,23 @@ footer .nodata a{color:var(--ink);text-decoration:underline;text-decoration-colo
 .know .thow h2{font-size:clamp(30px,3.6vw,48px);margin:clamp(56px,6vw,88px) 0 18px}
 .know .thow h2:first-child{margin-top:0}
 .fquote{margin:0 0 clamp(28px,3vw,44px)}.fquote p{font:300 clamp(26px,3.2vw,46px)/1.2 Inter;letter-spacing:-.02em;max-width:24ch;margin:0;color:#fff}
-/* ---------- SPOTIFY STAMP on the Redesign cover (17 Dec 2026) ---------- */
+/* ---------- SPOTIFY NOTE on the Redesign cover (17 Dec 2026): variants via data-spot ---------- */
 .bookhero .bkwrap{position:relative}
-.bookhero .cover a.spstamp{position:absolute;left:-14%;bottom:9%;width:clamp(92px,9vw,124px);aspect-ratio:1;border-radius:50%;background:#1ED760;color:#0B0B0C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;text-decoration:none;font:700 10.5px/1.15 "JetBrains Mono",monospace;letter-spacing:.02em;overflow:hidden;padding:8px;box-sizing:border-box;box-shadow:0 0 0 3px #1ED760,0 0 0 4.5px #0B0B0C,0 14px 28px -10px rgba(0,0,0,.45);rotate:-12deg;animation:stampin .5s 1.4s cubic-bezier(.2,1.6,.4,1) both;z-index:3}
-.spstamp .sp1{text-transform:uppercase;font-size:9.5px;letter-spacing:.16em}
-.spstamp svg{width:26%;height:auto}
-.spstamp:hover{rotate:-6deg}
-@keyframes stampin{from{opacity:0;scale:1.6}to{opacity:1;scale:1}}
-@media (max-width:900px){.bookhero .cover a.spstamp{width:78px;left:auto;right:-62%;bottom:18%;font-size:8.5px}.spstamp .sp1{font-size:8px}}
-@media (prefers-reduced-motion:reduce){.bookhero .cover a.spstamp{animation:none}}
-.spstamp .sp2{display:block}
+.spot{display:none}
+/* A: belly band, the paper band publishers wrap around a new edition */
+.bookhero .cover [data-spot="band"] a.spot{position:absolute;left:-4%;width:108%;box-sizing:border-box;bottom:15%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 12px;background:#FFFDF8;color:#0B0B0C;text-decoration:none;font:500 12px/1.2 "JetBrains Mono",monospace;letter-spacing:.04em;box-shadow:0 10px 22px -12px rgba(0,0,0,.5);z-index:3;animation:fadein .8s 1.4s both}
+[data-spot="band"] .spot svg{width:18px;height:18px;flex:none}
+[data-spot="band"] .spot .sp1{font-weight:700;text-transform:uppercase;letter-spacing:.14em;padding-right:10px;border-right:1px solid #0B0B0C}
+/* B: quiet line under the cover */
+[data-spot="line"]{display:flex;flex-direction:column;align-items:center}
+.bookhero .cover [data-spot="line"] a.spot{width:auto;display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--ink);text-decoration:none;font:500 12px/1.2 "JetBrains Mono",monospace;letter-spacing:.03em;animation:fadein .8s 1.4s both}
+[data-spot="line"] .spot svg{width:16px;height:16px}
+[data-spot="line"] .spot .sp1{font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+[data-spot="line"] .spot .sp2{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(11,11,12,.3)}
+/* C: black corner tab */
+.bookhero .cover [data-spot="tab"] a.spot{width:auto;position:absolute;top:auto;bottom:34%;left:-10px;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 10px;background:#0B0B0C;color:#fff;text-decoration:none;font:500 11px/1.2 "JetBrains Mono",monospace;letter-spacing:.04em;z-index:3;animation:fadein .8s 1.4s both}
+[data-spot="tab"] .spot svg{width:16px;height:16px}
+[data-spot="tab"] .spot .sp1{font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#1ED760}
+@media (max-width:900px){[data-spot] .spot{font-size:10px}.bookhero .cover [data-spot="band"] a.spot{width:auto;gap:6px;padding:7px 6px}[data-spot="band"] .spot .sp1{padding-right:6px}[data-spot="band"] .spot .sp2{white-space:nowrap}[data-spot="tab"] .spot .sp2{display:none}}
+.spot .sp1,.spot .sp2{display:inline}
+@media (max-width:900px){.bookhero .cover [data-spot="line"] a.spot{flex-wrap:wrap;justify-content:center;max-width:220px;text-align:center}.bookhero .cover [data-spot="band"] a.spot .sp2{font-size:9px}}
