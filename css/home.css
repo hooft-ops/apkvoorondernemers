@@ -645,3 +645,40 @@ footer .nodata a{color:var(--ink);text-decoration:underline;text-decoration-colo
 @media (max-width:900px){[data-spot] .spot{font-size:10px}.bookhero .cover [data-spot="band"] a.spot{width:auto;gap:6px;padding:7px 6px}[data-spot="band"] .spot .sp1{padding-right:6px}[data-spot="band"] .spot .sp2{white-space:nowrap}[data-spot="tab"] .spot .sp2{display:none}}
 .spot .sp1,.spot .sp2{display:inline}
 @media (max-width:900px){.bookhero .cover [data-spot="line"] a.spot{flex-wrap:wrap;justify-content:center;max-width:220px;text-align:center}.bookhero .cover [data-spot="band"] a.spot .sp2{font-size:9px}}
+
+/* ---------- REDESIGN 2027 course (17 Dec 2026) ---------- */
+.crshome{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,88px)}
+.crshome .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.crshome h2{font-size:clamp(40px,5vw,72px)}
+.crshome .kicker{display:inline-block;background:var(--blue);color:var(--ink);padding:2px 10px;margin-bottom:18px}
+.crsside{border-top:4px solid var(--ink);padding-top:18px}
+.crsfac{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--ink2);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.crsfac span:first-child{color:var(--ink);font-weight:700}
+.crsprice{display:flex;align-items:baseline;gap:14px;margin:14px 0 18px}
+.crsprice b{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.crsprice span{font-size:13px;color:var(--ink3)}
+.crs .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.crshero h1{font-size:clamp(56px,9vw,140px)}
+.crswhy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 64px}
+.crswhy p{font-size:clamp(18px,1.5vw,21px);color:var(--ink2);margin-bottom:16px}
+.crsparts{list-style:none;padding:0;margin-top:40px;border-top:1px solid var(--line)}
+.crsparts li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.crsparts h3{font-size:clamp(24px,2.4vw,32px)}
+.crsparts p{color:var(--ink2);max-width:60ch;margin-top:8px}
+.crswk{color:var(--ink);font-weight:700;align-self:start;border-bottom:4px solid var(--blue);justify-self:start;padding-bottom:2px}
+:lang(en) .crswk{border-bottom-color:var(--green)}
+.crstool{font-size:13px;color:var(--ink3)!important}
+.crspay{background:var(--sky)}
+.crsbuy{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px 56px;margin-top:36px;align-items:start}
+.crsbuy img{width:100%;height:auto;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.crsbig{font-size:clamp(56px,7vw,96px);font-weight:850;letter-spacing:-.04em;line-height:1}
+.crsnote{color:var(--ink2);font-size:14px;margin-top:10px}
+.crsget{margin:24px 0 0;padding-left:1.1em}
+.crsget li{margin-bottom:8px}
+.crsclose h2{font-size:clamp(36px,5vw,64px);max-width:16ch}
+.btn.soon{background:var(--line);border-color:var(--line);color:var(--ink2);cursor:default}
+@media (max-width:820px){
+ .crshome .wrap,.crswhy{grid-template-columns:1fr}
+ .crsparts li{grid-template-columns:1fr}
+ .crsbuy{grid-template-columns:110px minmax(0,1fr);gap:20px}
+}
