@@ -682,3 +682,4 @@ footer .nodata a{color:var(--ink);text-decoration:underline;text-decoration-colo
  .crsparts li{grid-template-columns:1fr}
  .crsbuy{grid-template-columns:110px minmax(0,1fr);gap:20px}
 }
+.crsbook{margin-top:18px;color:var(--ink2);font-size:16px}
