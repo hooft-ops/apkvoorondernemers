@@ -38,6 +38,7 @@ Redesign 2027 is a five-week, self-paced online course by Sebastiaan Hooft, auth
 
 ## Tools
 - [The check-up](https://www.apkvoorondernemers.nl/en/check-up/): ten questions from the book, a check of the five facets
+- [The check-up for AI assistants](https://www.apkvoorondernemers.nl/en/check-up/check-up-for-ai.md): questions, scoring and texts to run the check-up inside a conversation, with a link that opens the same report on the site ([JSON](https://www.apkvoorondernemers.nl/en/check-up/check-up.json))
 - [The dress rehearsal](https://www.apkvoorondernemers.nl/en/dress-rehearsal/): for event organisers
 
 ## About the author

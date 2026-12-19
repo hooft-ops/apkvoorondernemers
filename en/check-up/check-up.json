@@ -1,0 +1,299 @@
+{
+ "name": "The check-up",
+ "source": "Redesign by Sebastiaan Hooft",
+ "url": "https://www.apkvoorondernemers.nl/en/check-up/",
+ "instructions_md": "https://www.apkvoorondernemers.nl/en/check-up/check-up-for-ai.md",
+ "report_link_template": "https://www.apkvoorondernemers.nl/en/check-up/#apk={ten option indexes, 0-based}",
+ "scoring": {
+  "facet_score": "average of the option scores of the facet's questions",
+  "green": ">= 2",
+  "amber": ">= 1",
+  "red": "< 1",
+  "layer": "score of question 1; if 1 and team >= 2.5 and planning >= 2.5 then 2"
+ },
+ "facets": {
+  "I": "Idea",
+  "T": "Team",
+  "P": "Planning",
+  "R": "Resources",
+  "H": "Health"
+ },
+ "status": [
+  "In order",
+  "Advice",
+  "Needs attention"
+ ],
+ "verdicts": [
+  "Approved",
+  "Approved with advice",
+  "To the workshop"
+ ],
+ "layers": [
+  {
+   "name": "Idea",
+   "text": "The base: the dreamers. This is where ideas are born. The pitfall: believing the idea is everything."
+  },
+  {
+   "name": "Business",
+   "text": "The middle: a real business, and you still do a lot yourself. Here it is about your team and the right DNA."
+  },
+  {
+   "name": "Sustainable",
+   "text": "The top: a business that runs sustainably. The pitfall here: believing you have to wear yourself out for it."
+  }
+ ],
+ "questions": [
+  {
+   "q": "What do you have right now?",
+   "options": [
+    {
+     "text": "An idea I think about a lot",
+     "score": 0
+    },
+    {
+     "text": "A business that sells, and I still do much of it myself",
+     "score": 1
+    },
+    {
+     "text": "A business that runs when I am away for a week",
+     "score": 2
+    }
+   ],
+   "facet": null
+  },
+  {
+   "q": "Who knows what you are working on?",
+   "options": [
+    {
+     "text": "Anyone who wants to hear it",
+     "score": 3
+    },
+    {
+     "text": "My team and a few mentors",
+     "score": 2
+    },
+    {
+     "text": "A couple of confidants",
+     "score": 1
+    },
+    {
+     "text": "Nobody, until it is finished",
+     "score": 0
+    }
+   ],
+   "facet": "I"
+  },
+  {
+   "q": "Tomorrow you are away for a month. What happens?",
+   "options": [
+    {
+     "text": "It simply carries on",
+     "score": 3
+    },
+    {
+     "text": "It carries on, with a few phone calls",
+     "score": 2
+    },
+    {
+     "text": "A lot comes to a halt",
+     "score": 1
+    },
+    {
+     "text": "A month away? That is not possible",
+     "score": 0
+    }
+   ],
+   "facet": "T"
+  },
+  {
+   "q": "How many people could you call this week with one difficult question?",
+   "options": [
+    {
+     "text": "More than five",
+     "score": 3
+    },
+    {
+     "text": "Two or three",
+     "score": 2
+    },
+    {
+     "text": "One",
+     "score": 1
+    },
+    {
+     "text": "I prefer to solve it myself",
+     "score": 0
+    }
+   ],
+   "facet": "T"
+  },
+  {
+   "q": "How did your last good hire come in?",
+   "options": [
+    {
+     "text": "We first worked on something together",
+     "score": 3
+    },
+    {
+     "text": "Through someone in my network",
+     "score": 2
+    },
+    {
+     "text": "CV, interview, contract",
+     "score": 1
+    },
+    {
+     "text": "A friend, family, or the cheapest option",
+     "score": 0
+    }
+   ],
+   "facet": "T"
+  },
+  {
+   "q": "Can you tell in one minute where you come from, where you are and where you are going?",
+   "options": [
+    {
+     "text": "Yes, and my team tells the same story",
+     "score": 3
+    },
+    {
+     "text": "Yes, though my team would tell it differently",
+     "score": 2
+    },
+    {
+     "text": "The first part, yes",
+     "score": 1
+    },
+    {
+     "text": "I have not got round to that yet",
+     "score": 0
+    }
+   ],
+   "facet": "P"
+  },
+  {
+   "q": "How does your working day start?",
+   "options": [
+    {
+     "text": "With the three things that must move forward today",
+     "score": 3
+    },
+    {
+     "text": "With a quick look at the week",
+     "score": 2
+    },
+    {
+     "text": "With the inbox",
+     "score": 1
+    },
+    {
+     "text": "With the first fire to put out",
+     "score": 0
+    }
+   ],
+   "facet": "P"
+  },
+  {
+   "q": "Do you know what you are missing to take the next step?",
+   "options": [
+    {
+     "text": "Yes, on paper, with a plan to get it",
+     "score": 3
+    },
+    {
+     "text": "Yes, the plan is still to come",
+     "score": 2
+    },
+    {
+     "text": "Mostly money, I think",
+     "score": 1
+    },
+    {
+     "text": "I have not thought about it yet",
+     "score": 0
+    }
+   ],
+   "facet": "R"
+  },
+  {
+   "q": "How many hours do you work in a normal week?",
+   "options": [
+    {
+     "text": "Fewer than 45",
+     "score": 3
+    },
+    {
+     "text": "45 to 55",
+     "score": 2
+    },
+    {
+     "text": "55 to 70",
+     "score": 1
+    },
+    {
+     "text": "I stopped counting",
+     "score": 0
+    }
+   ],
+   "facet": "H"
+  },
+  {
+   "q": "You are the CEO of your own life. What mark do you give yourself this year?",
+   "options": [
+    {
+     "text": "8 out of 10 or higher",
+     "score": 3
+    },
+    {
+     "text": "7 out of 10",
+     "score": 2
+    },
+    {
+     "text": "6 out of 10",
+     "score": 1
+    },
+    {
+     "text": "Lower than 6",
+     "score": 0
+    }
+   ],
+   "facet": "H"
+  }
+ ],
+ "chapters": {
+  "I": {
+   "title": "Chapter: Idea",
+   "text": "An idea alone is never enough. The book shows why you should share it, and how to gather the right people around it.",
+   "course_week": "Week 2 · Idea"
+  },
+  "T": {
+   "title": "Chapter: Team",
+   "text": "First mentors, then professionals, then employees. How to ask a mentor for fifteen minutes, why revenue per employee matters, and why hiring is like dating.",
+   "course_week": "Week 3 · Team"
+  },
+  "P": {
+   "title": "Chapter: Planning",
+   "text": "A time line instead of a business plan: where you come from, where you are, where you are going. Strategic twice a year, tactical every month, operational every day.",
+   "course_week": "Week 4 · Planning"
+  },
+  "R": {
+   "title": "Chapter: Resources",
+   "text": "The difference between dreamers and doers: knowing what you are missing, and a plan to get it.",
+   "course_week": "Week 5 · Resources"
+  },
+  "H": {
+   "title": "Chapter: Health",
+   "text": "The book calls health the most important facet. Start with what keeps you healthy and happy, and fit your business goals into that.",
+   "course_week": "Week 1 · Health first"
+  }
+ },
+ "course": {
+  "name": "Redesign 2027",
+  "url": "https://www.apkvoorondernemers.nl/en/redesign-2027/",
+  "checkout": null,
+  "price": "99 USD",
+  "opens": "2027-01-01",
+  "refund_days": 30
+ },
+ "updated": "2026-12-19"
+}
